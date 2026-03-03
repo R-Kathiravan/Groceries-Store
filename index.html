@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Groceries Store </title>
+    <meta name="description" content="Stackly delivers fresh groceries to your door in under 10 minutes." />
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+    <div class="announce-bar">
+        <span><i class="fa-solid fa-bolt"></i> Free delivery on your first 3 orders &nbsp;·&nbsp; Use code
+            <strong>STACK30</strong> for 30% off &nbsp;·&nbsp; <i class="fa-solid fa-clock"></i> Delivering in as fast
+            as <strong>10 mins</strong></span>
+    </div>
+    <header id="header">
+        <div class="head-cls">
+            <a href="index.html">
+                <img src="./assets/Stackly-logo-green.webp" alt="Logo" class="logo">
+            </a>
+            <div class="menu-overlay" id="menuOverlay"></div>
+            <nav class="menu-items" id="navMenu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="offers.html">Offers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <div class="close-btn material-icons" id="closeMenu">close</div>
+                <div class="head-btn mob-view">
+                    <a href="login.html" class="nav-icon-btn"><i class="fa-regular fa-user"></i> Login</a>
+                    <a href="dashboard.html" class="cart-btn" id="cartNavBtn">
+                        <i class="material-icons">dashboard</i>
+                        <span class="cart-count" id="cartCount" style="display:none">0</span>
+                        Dashboard
+                    </a>
+                </div>
+            </nav>
+            <div class="head-btn">
+                <a href="login.html" class="nav-icon-btn"><i class="fa-regular fa-user"></i></a>
+                <a href="dashboard.html" class="cart-btn" id="cartNavBtn">
+                    <i class="material-icons">dashboard</i>
+                    <span class="cart-count" id="cartCount" style="display:none">0</span>
+                    Dashboard
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="hamburger-icon material-icons">menu</span>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content-container">
+                <div class="chips-dark"> <span class="material-icons">electric_bolt</span>
+                    <p>10 minutes delivery</p>
+                </div>
+                <div class="hero-head floater" data-speed="0.1">Fresh Groceries, <span class="gradient-text">At Your
+                        Door</span> in minutes</div>
+                <div class="hero-desc">Skip the store. Stackly brings farm-fresh produce, premium dairy, bakery goods,
+                    and everyday essentials straight to you — faster than you can finish your coffee.</div>
+                <div class="hero-stats-con">
+                    <div class="hero-stats">
+                        <span>
+                            <h2>10 min</h2>
+                            <h3>Avg Delivery</h3>
+                        </span>
+                    </div>
+                    <div class="hero-stats">
+                        <span>
+                            <h2>5K+</h2>
+                            <h3>Products</h3>
+                        </span>
+                    </div>
+                    <div class="hero-stats">
+                        <span>
+                            <h2>4.9</h2>
+                            <h3>Rating</h3>
+                        </span>
+                    </div>
+                </div>
+                <div class="pincode-wrap">
+                    <div class="pincode-input-row">
+                        <i class="fa-solid fa-location-dot pin-icon"></i>
+                        <input type="text" id="pincodeInput" placeholder="Enter your pincode or address..."
+                            maxlength="10" />
+                        <button class="btn btn-check-delivery" id="checkDeliveryBtn">Check Delivery</button>
+                    </div>
+                    <p class="pincode-hint" id="pincodeMsg"><i class="fa-solid fa-circle-info"></i> We deliver to
+                        500+ cities across the US</p>
+                </div>
+                <div class="hero-btn">
+                    <a href="404page.html" class="btn btn-primary-custom"><i
+                            class="fa-solid fa-cart-shopping me-2"></i>Shop Now</a>
+                    <a href="404page.html" class="btn btn-outline-custom"><i class="fa-brands fa-apple me-2"></i>Get the
+                        App</a>
+                </div>
+                <div class="trust-row mt-4">
+                    <span class="trust-badge"><i class="fa-solid fa-leaf"></i> 100% Fresh</span>
+                    <span class="trust-badge"><i class="fa-solid fa-rotate-left"></i> Easy Returns</span>
+                    <span class="trust-badge"><i class="fa-solid fa-shield-halved"></i> Secure Pay</span>
+                    <span class="trust-badge"><i class="fa-solid fa-truck-fast"></i> Free Delivery</span>
+                </div>
+            </div>
+            <div class="hero-img-wrap ">
+                <div class="hero-circle-bg"></div>
+                <div class="hero-slideshow floater">
+                    <div class="hero-slide active">
+                        <img src="./assets/hero1.webp" alt="Fresh vegetables and fruits flat lay" />
+                    </div>
+                    <div class="hero-slide">
+                        <img src="./assets/hero2.webp" alt="Fast grocery delivery rider" />
+                    </div>
+                    <div class="hero-slide">
+                        <img src="./assets/hero3.webp" alt="Exotic tropical fruits" />
+                    </div>
+                    <div class="slide-dots">
+                        <span class="sdot active" data-idx="0"></span>
+                        <span class="sdot" data-idx="1"></span>
+                        <span class="sdot" data-idx="2"></span>
+                    </div>
+                </div>
+                <div class="floating-card card-delivery">
+                    <div class="fc-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <div>
+                        <div class="fc-title">Order Dispatched!</div>
+                        <div class="fc-sub">Arriving in <strong>8 min</strong></div>
+                    </div>
+                </div>
+                <div class="floating-card card-fresh">
+                    <div class="fc-icon green"><i class="fa-solid fa-seedling"></i></div>
+                    <div>
+                        <div class="fc-title">100% Organic</div>
+                        <div class="fc-sub">Farm to doorstep</div>
+                    </div>
+                </div>
+                <div class="floating-card card-offer">
+                    <span>🔥 Today's Deal</span>
+                    <div class="fc-title">30% OFF</div>
+                    <div class="fc-sub">All Vegetables</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section>
+        <div class="store-features">
+            <div class="container">
+                <div class="features-con floater">
+                    <div class="features-card">
+                        <span class="material-icons">speed</span>
+                        <div class="features-content">
+                            <div class="features-head">Fast Shipping</div>
+                            <div class="features-desc">
+                                Receive your order anywhere in the world
+                            </div>
+                        </div>
+                    </div>
+                    <div class="features-card">
+                        <span class="material-icons">assignment_return</span>
+                        <div class="features-content">
+                            <div class="features-head">Return Policy</div>
+                            <div class="features-desc">
+                                Talk to our experts by chat or e-mail
+                            </div>
+                        </div>
+                    </div>
+                    <div class="features-card">
+                        <span class="material-icons">wallet</span>
+                        <div class="features-content">
+                            <div class="features-head">Payment Security</div>
+                            <div class="features-desc">
+                                Don't worry, all orders are processed securely
+                            </div>
+                        </div>
+                    </div>
+                    <div class="features-card">
+                        <span class="material-icons">local_shipping</span>
+                        <div class="features-content">
+                            <div class="features-head">Free Shipping</div>
+                            <div class="features-desc">
+                                Collect points and enjoy a host of benefits!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">Shop by Categories</div>
+                <div class="sec-head-btn">
+                    <a href="404page.html" class="btn-outline-custom">
+                        <p>View all</p> <span class="material-icons">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+            <div class="categories-grid floater">
+                <a href="404page.html" class="categories-card">
+                    <img src="./assets/cat1.webp" alt="Groceries categories" loading="lazy">
+                    <div class="catergoires-name">Bakery</div>
+                </a>
+                <a href="404page.html" class="categories-card">
+                    <img src="./assets/cat2.webp" alt="Groceries categories" loading="lazy">
+                    <div class="catergoires-name">Baverages</div>
+                </a>
+                <a href="404page.html" class="categories-card">
+                    <img src="./assets/cat3.webp" alt="Groceries categories" loading="lazy">
+                    <div class="catergoires-name">Dairy & Eggs </div>
+                </a>
+                <a href="404page.html" class="categories-card">
+                    <img src="./assets/cat4.webp" alt="Groceries categories" loading="lazy">
+                    <div class="catergoires-name">Deli</div>
+                </a>
+                <a href="404page.html" class="categories-card">
+                    <img src="./assets/cat5.webp" alt="Groceries categories" loading="lazy">
+                    <div class="catergoires-name">Frozen Foods</div>
+                </a>
+                <a href="404page.html" class="categories-card">
+                    <img src="./assets/cat6.webp" alt="Groceries categories" loading="lazy">
+                    <div class="catergoires-name">Friuts</div>
+                </a>
+                <a href="404page.html" class="categories-card">
+                    <img src="./assets/cat7.webp" alt="Groceries categories" loading="lazy">
+                    <div class="catergoires-name">Healthcare</div>
+                </a>
+                <a href="404page.html" class="categories-card">
+                    <img src="./assets/cat8.webp" alt="Groceries categories" loading="lazy">
+                    <div class="catergoires-name">Snacks</div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="highlights">
+        <div class="container">
+            <div class="highlights-grid">
+                <div class="high-lg">
+                    <img src="./assets/deliver.webp" alt="Man Delivers" loading="lazy">
+                    <div class="high-lg-content floater">
+                        <div>
+                            <h1 class="gradient-text">Delivering your groceries to your home in 10 minutes</h1>
+                            <p>Innovationssystem reska: anterat ast. Tid magen reavest, tåsa inte sarade och
+                                heterodosamma äsosonade.</p>
+                        </div>
+                        <div class="high-stats">
+                            <h3>300 +</h3>
+                            <p>5 stars our lovely <br> customers reviews</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="high-sm">
+                    <div class="floater">
+                        <h1>Premium Marketplace Product</h1>
+                        <p>Quality Marketplace selected to match mordern lifestyles and smart shopping habits.</p>
+                    </div>
+                    <img src="./assets/cat7.webp" alt="Highlights" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section flash-sales-section">
+        <div class="section-header">
+            <h2 class="section-title">🔥 Flash Sales</h2>
+            <div class="countdown-timer" id="flash-timer">
+                Ends in: <span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span>
+            </div>
+        </div>
+
+        <div class="horizontal-scroll-wrapper">
+            <div class="product-card flash-card">
+                <div class="discount-badge">50% OFF</div>
+                <img src="./assets/off1.webp" alt="Strawberries" class="product-img">
+                <div class="product-overlay">
+                    <button onclick="window.location.href='404page.html'" class="overlay-btn"
+                        title="Add to favorites"><i class="fa-regular fa-heart"></i></button>
+                    <button onclick="window.location.href='404page.html'" class="overlay-btn add-cart"
+                        title="Add to Cart"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Fresh Strawberries</h3>
+                    <span class="product-weight">500g</span>
+                    <div class="price-row">
+                        <span class="current-price">$3.50</span>
+                        <span class="old-price">$7.00</span>
+                    </div>
+                    <button class="btn btn-orange">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card flash-card">
+                <div class="discount-badge">30% OFF</div>
+                <img src="./assets/off2.webp" alt="Avocado" class="product-img">
+                <div class="product-overlay">
+                    <button onclick="window.location.href='404page.html'" class="overlay-btn"
+                        title="Add to favorites"><i class="fa-regular fa-heart"></i></button>
+                    <button onclick="window.location.href='404page.html'" class="overlay-btn add-cart"
+                        title="Add to Cart"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Organic Avocado</h3>
+                    <span class="product-weight">2 pcs</span>
+                    <div class="price-row">
+                        <span class="current-price">$4.00</span>
+                        <span class="old-price">$5.70</span>
+                    </div>
+                    <button class="btn btn-orange">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card flash-card">
+                <div class="discount-badge">40% OFF</div>
+                <img src="./assets/trend1.webp" alt="Fresh Mango" class="product-img">
+                <div class="product-overlay">
+                    <button onclick="window.location.href='404page.html'" class="overlay-btn"
+                        title="Add to favorites"><i class="fa-regular fa-heart"></i></button>
+                    <button onclick="window.location.href='404page.html'" class="overlay-btn add-cart"
+                        title="Add to Cart"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Sweet Mangoes</h3>
+                    <span class="product-weight">1 kg</span>
+                    <div class="price-row">
+                        <span class="current-price">$2.99</span>
+                        <span class="old-price">$4.99</span>
+                    </div>
+                    <button class="btn btn-orange">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card flash-card">
+                <div class="discount-badge">25% OFF</div>
+                <img src="./assets/trend2.webp" alt="Fresh Blueberries" class="product-img">
+                <div class="product-overlay">
+                    <button onclick="window.location.href='404page.html'" class="overlay-btn"
+                        title="Add to favorites"><i class="fa-regular fa-heart"></i></button>
+                    <button onclick="window.location.href='404page.html'" class="overlay-btn add-cart"
+                        title="Add to Cart"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Organic Blueberries</h3>
+                    <span class="product-weight">250g</span>
+                    <div class="price-row">
+                        <span class="current-price">$5.25</span>
+                        <span class="old-price">$7.00</span>
+                    </div>
+                    <button class="btn btn-orange">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section featured-section">
+        <div class="section-header">
+            <h2 class="section-title">🌱 Fresh Today</h2>
+            <div class="slider-controls">
+                <button class="nav-btn" id="prev-btn" aria-label="Previous">❮</button>
+                <button class="nav-btn" id="next-btn" aria-label="Next">❯</button>
+            </div>
+        </div>
+
+        <div class="carousel-container">
+            <div class="carousel-track" id="fresh-track">
+                <div class="product-card carousel-card">
+                    <img src="./assets/prod-brocolli.webp" alt="Broccoli" class="product-img">
+                    <div class="product-overlay">
+                        <button onclick="window.location.href='404page.html'" class="overlay-btn"
+                            title="Add to favorites"><i class="fa-regular fa-heart"></i></button>
+                        <button onclick="window.location.href='404page.html'" class="overlay-btn add-cart"
+                            title="Add to Cart"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fresh Broccoli</h3>
+                        <span class="product-weight">1 kg</span>
+                        <div class="price-row">
+                            <span class="current-price">$2.99</span>
+                        </div>
+                        <button class="btn btn-outline-green">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card carousel-card">
+                    <img src="./assets/prod-milk.webp" alt="Almond Milk" class="product-img">
+                    <div class="product-overlay">
+                        <button onclick="window.location.href='404page.html'" class="overlay-btn"
+                            title="Add to favorites"><i class="fa-regular fa-heart"></i></button>
+                        <button onclick="window.location.href='404page.html'" class="overlay-btn add-cart"
+                            title="Add to Cart"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Almond Milk Unsweetened</h3>
+                        <span class="product-weight">1 L</span>
+                        <div class="price-row">
+                            <span class="current-price">$3.49</span>
+                        </div>
+                        <button class="btn btn-outline-green">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card carousel-card">
+                    <img src="./assets/prod-egg.webp" alt="Eggs" class="product-img">
+                    <div class="product-overlay">
+                        <button onclick="window.location.href='404page.html'" class="overlay-btn"
+                            title="Add to favorites"><i class="fa-regular fa-heart"></i></button>
+                        <button onclick="window.location.href='404page.html'" class="overlay-btn add-cart"
+                            title="Add to Cart"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Free Range Farm Eggs</h3>
+                        <span class="product-weight">12 pack</span>
+                        <div class="price-row">
+                            <span class="current-price">$4.50</span>
+                        </div>
+                        <button class="btn btn-outline-green">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card carousel-card">
+                    <img src="./assets/prod-carrot.webp" alt="Carrots" class="product-img">
+                    <div class="product-overlay">
+                        <button onclick="window.location.href='404page.html'" class="overlay-btn"
+                            title="Add to favorites"><i class="fa-regular fa-heart"></i></button>
+                        <button onclick="window.location.href='404page.html'" class="overlay-btn add-cart"
+                            title="Add to Cart"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Organic Carrots</h3>
+                        <span class="product-weight">1 kg</span>
+                        <div class="price-row">
+                            <span class="current-price">$1.50</span>
+                        </div>
+                        <button class="btn btn-outline-green">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card carousel-card">
+                    <img src="./assets/prod-spinash.webp" alt="Spinach" class="product-img">
+                    <div class="product-overlay">
+                        <button onclick="window.location.href='404page.html'" class="overlay-btn"
+                            title="Add to favorites"><i class="fa-regular fa-heart"></i></button>
+                        <button onclick="window.location.href='404page.html'" class="overlay-btn add-cart"
+                            title="Add to Cart"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fresh Spinach</h3>
+                        <span class="product-weight">500g</span>
+                        <div class="price-row">
+                            <span class="current-price">$2.25</span>
+                        </div>
+                        <button class="btn btn-outline-green">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card carousel-card">
+                    <img src="./assets/prod-annachi.webp" alt="Mango" class="product-img">
+                    <div class="product-overlay">
+                        <button onclick="window.location.href='404page.html'" class="overlay-btn"
+                            title="Add to favorites"><i class="fa-regular fa-heart"></i></button>
+                        <button onclick="window.location.href='404page.html'" class="overlay-btn add-cart"
+                            title="Add to Cart"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Ripe Mangoes</h3>
+                        <span class="product-weight">3 pcs</span>
+                        <div class="price-row">
+                            <span class="current-price">$3.99</span>
+                        </div>
+                        <button class="btn btn-outline-green">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="value-proposition">
+        <div class="container">
+            <div class="vp-header">
+                <h2 class="section-title">Why Shop With Us</h2>
+                <p class="vp-subtitle">Experience the freshest groceries delivered to your doorstep</p>
+            </div>
+            <div class="vp-grid floater">
+                <div class="vp-card">
+                    <div class="vp-icon">
+                        <span class="material-icons">electric_bolt</span>
+                    </div>
+                    <h3>Lightning Fast Delivery</h3>
+                    <p>Get your groceries delivered in as little as 10 minutes. No more waiting hours for fresh produce.
+                    </p>
+                </div>
+                <div class="vp-card">
+                    <div class="vp-icon">
+                        <span class="material-icons">eco</span>
+                    </div>
+                    <h3>100% Fresh & Organic</h3>
+                    <p>Farm-fresh produce sourced directly from local farmers. Every item is handpicked for quality.</p>
+                </div>
+                <div class="vp-card">
+                    <div class="vp-icon">
+                        <span class="material-icons">sell</span>
+                    </div>
+                    <h3>Best Prices Guaranteed</h3>
+                    <p>Competitive pricing on all products. We match prices to ensure you get the best deal every time.
+                    </p>
+                </div>
+                <div class="vp-card">
+                    <div class="vp-icon">
+                        <span class="material-icons">security</span>
+                    </div>
+                    <h3>Secure Payments</h3>
+                    <p>100% secure payment processing. Your financial data is protected with industry-standard
+                        encryption.</p>
+                </div>
+                <div class="vp-card">
+                    <div class="vp-icon">
+                        <span class="material-icons">replay</span>
+                    </div>
+                    <h3>Easy Returns</h3>
+                    <p>Not satisfied? Return any product within 24 hours for a full refund. No questions asked.</p>
+                </div>
+                <div class="vp-card">
+                    <div class="vp-icon">
+                        <span class="material-icons">support_agent</span>
+                    </div>
+                    <h3>24/7 Customer Support</h3>
+                    <p>Our dedicated support team is available round the clock to assist you with any queries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section app-promo-section">
+        <div class="promo-container text-center">
+            <div class="promo-content centered-content floater">
+                <h2 class="promo-title">Get 20% Off Your First App Order!</h2>
+                <p class="promo-text">Download our app for exclusive deals, fast checkout, and real-time grocery
+                    tracking.</p>
+
+                <form class="newsletter-form" onsubmit="event.preventDefault(); window.location.href='404page.html'">
+                    <input type="email" placeholder="Enter your email address" required class="newsletter-input">
+                    <button type="submit" class="btn btn-dark-action">Subscribe</button>
+                </form>
+
+                <div class="app-buttons">
+                    <button class="store-btn">
+                        <span class="material-icons">apple</span> App Store
+                    </button>
+                    <button class="store-btn">
+                        <span class="material-icons">android</span> Google Play
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col brand-col">
+                <img src="./assets/Stackly-logo-green.webp" alt="logo" class="logo">
+                <p class="footer-desc">Your neighborhood organic grocery store, delivering fresh farm produce straight
+                    to your door.</p>
+                <div class="social-links">
+                    <a href="404page.html" class="social-icon" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="404page.html" class="social-icon" aria-label="Twitter">
+                        <i class="fab fa-x-twitter"></i> </a>
+                    <a href="404page.html" class="social-icon" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home </a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="404page.html">Fresh Produce</a></li>
+                    <li><a href="404page.html">Dairy & Eggs</a></li>
+                    <li><a href="404page.html">Bakery</a></li>
+                    <li><a href="404page.html">Organic Meats</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4 class="footer-heading">Contact Us</h4>
+                <ul class="footer-info">
+                    <li><span class="material-icons">location_on</span> Stackly Phase1, Tamil Nadu</li>
+                    <li><span class="material-icons">call</span> +91 9876543210</li>
+                    <li><span class="material-icons">mail</span> support@thestackly.com</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 All rights reserved.</p>
+            <div class="payment-methods">
+                <span class="material-icons">credit_card</span>
+                <span class="material-icons">payments</span>
+                <span class="material-icons">account_balance_wallet</span>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.sdot');
+            let currentIndex = 0;
+            const intervalTime = 4000;
+            let slideInterval;
+
+            function goToSlide(index) {
+                slides[currentIndex].classList.remove('active');
+                dots[currentIndex].classList.remove('active');
+
+                currentIndex = index;
+
+                slides[currentIndex].classList.add('active');
+                dots[currentIndex].classList.add('active');
+            }
+
+            function nextSlide() {
+                let nextIndex = currentIndex + 1;
+                if (nextIndex >= slides.length) {
+                    nextIndex = 0;
+                }
+                goToSlide(nextIndex);
+            }
+
+            function startAutoPlay() {
+                slideInterval = setInterval(nextSlide, intervalTime);
+            }
+
+            function resetAutoPlay() {
+                clearInterval(slideInterval);
+                startAutoPlay();
+            }
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    goToSlide(index);
+                    resetAutoPlay();
+                });
+            });
+
+            startAutoPlay();
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+            const hoursSpan = document.getElementById('hours');
+            const minutesSpan = document.getElementById('minutes');
+            const secondsSpan = document.getElementById('seconds');
+
+            let timeRemaining = 5 * 60 * 60;
+
+            function updateTimer() {
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('flash-timer').innerHTML = "Sale Ended!";
+                    return;
+                }
+
+                const h = Math.floor(timeRemaining / 3600);
+                const m = Math.floor((timeRemaining % 3600) / 60);
+                const s = timeRemaining % 60;
+
+                hoursSpan.textContent = h.toString().padStart(2, '0');
+                minutesSpan.textContent = m.toString().padStart(2, '0');
+                secondsSpan.textContent = s.toString().padStart(2, '0');
+
+                timeRemaining--;
+            }
+
+            updateTimer();
+            const timerInterval = setInterval(updateTimer, 1000);
+            const cartButtons = document.querySelectorAll('.btn');
+
+            cartButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productCard = e.target.closest('.product-card');
+                    const productName = productCard.querySelector('.product-title').innerText;
+                    window.location.href = '404page.html';
+                    const originalText = e.target.innerText;
+                    e.target.innerText = "Added!";
+                    e.target.style.opacity = "0.7";
+
+                    setTimeout(() => {
+                        e.target.innerText = originalText;
+                        e.target.style.opacity = "1";
+                    }, 1500);
+                });
+            });
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.getElementById('fresh-track');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const scrollAmount = 284;
+
+            nextBtn.addEventListener('click', () => {
+                track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            });
+
+            prevBtn.addEventListener('click', () => {
+                track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            });
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const revealElements = document.querySelectorAll('.reveal-on-scroll');
+
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealOnScroll.observe(el);
+            });
+        });
+        const pincodeInput = document.getElementById("pincodeInput");
+        const checkBtn = document.getElementById("checkDeliveryBtn");
+        const pincodeMsg = document.getElementById("pincodeMsg");
+
+        const zipRegex = /^\d{5}(-\d{4})?$/;
+
+        pincodeInput.addEventListener("input", () => {
+            pincodeInput.value = pincodeInput.value.replace(/[^0-9-]/g, "");
+
+            if (zipRegex.test(pincodeInput.value.trim())) {
+                showSuccess("✅ Great! We deliver to your area.");
+            } else {
+                showNeutral("Enter a valid 5-digit ZIP code.");
+            }
+        });
+
+        checkBtn.addEventListener("click", () => {
+            const value = pincodeInput.value.trim();
+
+            if (value === "") {
+                showError("❌ Please enter your ZIP code.");
+                return;
+            }
+
+            if (!zipRegex.test(value)) {
+                showError("❌ Invalid ZIP code format.");
+                return;
+            }
+
+            const allowedZips = ["10001", "90001", "30301", "60601", "73301"];
+
+            if (allowedZips.includes(value)) {
+                showSuccess(" Delivery available in your area!");
+            } else {
+                showError(" Sorry, we don't deliver to this ZIP yet.");
+            }
+        });
+
+        function showError(message) {
+            pincodeMsg.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> ${message}`;
+            pincodeMsg.style.color = "#DC2626";
+        }
+
+        function showSuccess(message) {
+            pincodeMsg.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${message}`;
+            pincodeMsg.style.color = "#16A34A";
+        }
+
+        function showNeutral(message) {
+            pincodeMsg.innerHTML = `<i class="fa-solid fa-circle-info"></i> ${message}`;
+            pincodeMsg.style.color = "";
+        }
+    </script>
+</body>
+
+</html>

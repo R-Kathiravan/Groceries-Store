@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offers - Groceries Store</title>
+    <meta name="description" content="Browse exclusive deals, discounts, and special offers at Stackly." />
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="offers.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="announce-bar">
+        <span><i class="fa-solid fa-bolt"></i> Free delivery on your first 3 orders &nbsp;·&nbsp; Use code
+            <strong>STACK30</strong> for 30% off &nbsp;·&nbsp; <i class="fa-solid fa-clock"></i> Delivering in as fast
+            as <strong>10 mins</strong></span>
+    </div>
+
+    <header id="header">
+        <div class="head-cls">
+            <a href="index.html">
+                <img src="./assets/Stackly-logo-green.webp" alt="Logo" class="logo">
+            </a>
+            <div class="menu-overlay" id="menuOverlay"></div>
+            <nav class="menu-items" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="offers.html" class="active">Offers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <div class="close-btn material-icons" id="closeMenu">close</div>
+                <div class="head-btn mob-view">
+                    <a href="login.html" class="nav-icon-btn"><i class="fa-regular fa-user"></i> Login</a>
+                    <a href="dashboard.html" class="cart-btn" id="cartNavBtn">
+                        <i class="material-icons">dashboard</i>
+                        <span class="cart-count" id="cartCount" style="display:none">0</span>
+                        Dashboard
+                    </a>
+                </div>
+            </nav>
+            <div class="head-btn">
+                <a href="login.html" class="nav-icon-btn"><i class="fa-regular fa-user"></i></a>
+                <a href="dashboard.html" class="cart-btn" id="cartNavBtn">
+                    <i class="material-icons">dashboard</i>
+                    <span class="cart-count" id="cartCount" style="display:none">0</span>
+                    Dashboard
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="hamburger-icon material-icons">menu</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="offers-hero">
+        <div class="offers-hero-content">
+            <div class="offers-badge"><i class="fa-solid fa-fire"></i> Limited Time Only</div>
+            <h1 class="offers-title">Exclusive Offers & Deals</h1>
+            <p class="offers-subtitle">Save big on fresh groceries, organic produce, and everyday essentials</p>
+            <div class="offers-countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">02</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">14</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">35</span>
+                    <span class="countdown-label">Mins</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">42</span>
+                    <span class="countdown-label">Secs</span>
+                </div>
+            </div>
+            <!-- <a href="#deals" class="offers-cta-btn">Browse Deals <i class="fa-solid fa-arrow-down"></i></a> -->
+        </div>
+        <div class="offers-hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <section class="promo-codes-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fa-solid fa-tag"></i> Promo Codes</h2>
+            <div class="promo-codes-grid">
+                <div class="promo-card">
+                    <div class="promo-badge">30% OFF</div>
+                    <div class="promo-content">
+                        <h3>New User Welcome</h3>
+                        <p>Get 30% off on your first 3 orders</p>
+                        <div class="promo-code">STACK30</div>
+                        <button class="copy-btn" onclick="copyCode(this,'STACK30')">Copy Code <i
+                                class="fa-regular fa-copy"></i></button>
+                    </div>
+                    <div class="promo-expires"><i class="fa-regular fa-clock"></i> Valid for 7 days</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-badge">50% OFF</div>
+                    <div class="promo-content">
+                        <h3>First Order Special</h3>
+                        <p>Half price on your very first order</p>
+                        <div class="promo-code">FIRST50</div>
+                        <button class="copy-btn" onclick="copyCode(this,'FIRST50')">Copy Code <i
+                                class="fa-regular fa-copy"></i></button>
+                    </div>
+                    <div class="promo-expires"><i class="fa-regular fa-clock"></i> Limited time</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-badge">FREE DELIVERY</div>
+                    <div class="promo-content">
+                        <h3>Free Shipping</h3>
+                        <p>No delivery charges on orders above $20</p>
+                        <div class="promo-code">FREESHIP</div>
+                        <button class="copy-btn" onclick="copyCode(this,'FREESHIP')">Copy Code <i
+                                class="fa-regular fa-copy"></i></button>
+                    </div>
+                    <div class="promo-expires"><i class="fa-regular fa-clock"></i> No expiry</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-badge">$10 OFF</div>
+                    <div class="promo-content">
+                        <h3>Refer a Friend</h3>
+                        <p>You both get $10 off on next order</p>
+                        <div class="promo-code">REFER10</div>
+                        <button class="copy-btn" onclick="copyCode(this,'REFER10')">Copy Code <i
+                                class="fa-regular fa-copy"></i></button>
+                    </div>
+                    <div class="promo-expires"><i class="fa-regular fa-clock"></i> Always valid</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="deals" class="flash-deals-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fa-solid fa-bolt"></i> Flash Deals</h2>
+                <div class="flash-timer">
+                    <span class="flash-label">Ends in:</span>
+                    <span class="flash-time" id="flashTimer">04:23:15</span>
+                </div>
+            </div>
+            <div class="flash-deals-grid">
+                <div class="flash-deal-card">
+                    <span class="deal-badge">-40%</span>
+                    <div class="deal-image">
+                        <img src="./assets/shop1.webp" alt="Organic Apples">
+                    </div>
+                    <div class="deal-content">
+                        <div class="deal-category">Fresh Fruits</div>
+                        <h3>Organic Red Apples</h3>
+                        <div class="deal-price">
+                            <span class="original">$8.99</span>
+                            <span class="discounted">$5.39</span>
+                        </div>
+                        <div class="deal-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <span class="progress-text">Sold: 75/100</span>
+                        </div>
+                        <button onclick="window.location.href='404page.html'" class="add-deal-btn">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="flash-deal-card">
+                    <span class="deal-badge">-35%</span>
+                    <div class="deal-image">
+                        <img src="./assets/shop2.webp" alt="Avocados">
+                    </div>
+                    <div class="deal-content">
+                        <div class="deal-category">Fresh Fruits</div>
+                        <h3>Ripe Avocados (4 pcs)</h3>
+                        <div class="deal-price">
+                            <span class="original">$9.99</span>
+                            <span class="discounted">$6.49</span>
+                        </div>
+                        <div class="deal-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                            <span class="progress-text">Sold: 60/100</span>
+                        </div>
+                        <button onclick="window.location.href='404page.html'" class="add-deal-btn">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="flash-deal-card">
+                    <span class="deal-badge">-50%</span>
+                    <div class="deal-image">
+                        <img src="./assets/prod-egg.webp" alt="Farm Eggs">
+                    </div>
+                    <div class="deal-content">
+                        <div class="deal-category">Dairy & Eggs</div>
+                        <h3>Free Range Eggs (12 pack)</h3>
+                        <div class="deal-price">
+                            <span class="original">$7.99</span>
+                            <span class="discounted">$3.99</span>
+                        </div>
+                        <div class="deal-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%"></div>
+                            </div>
+                            <span class="progress-text">Sold: 90/100</span>
+                        </div>
+                        <button onclick="window.location.href='404page.html'" class="add-deal-btn">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="flash-deal-card">
+                    <span class="deal-badge">-30%</span>
+                    <div class="deal-image">
+                        <img src="./assets/prod-milk.webp" alt="Almond Milk">
+                    </div>
+                    <div class="deal-content">
+                        <div class="deal-category">Dairy & Eggs</div>
+                        <h3>Almond Milk Unsweetened</h3>
+                        <div class="deal-price">
+                            <span class="original">$5.99</span>
+                            <span class="discounted">$4.19</span>
+                        </div>
+                        <div class="deal-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                            <span class="progress-text">Sold: 45/100</span>
+                        </div>
+                        <button onclick="window.location.href='404page.html'" class="add-deal-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="category-offers-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fa-solid fa-grid"></i> Shop by Category</h2>
+            <div class="category-offers-grid">
+                <div class="category-offer-card">
+                    <div class="category-image">
+                        <img src="./assets/prod-fruit.webp" alt="Fruits">
+                    </div>
+                    <div class="category-overlay">
+                        <h3>Fresh Fruits</h3>
+                        <p>Up to 40% OFF</p>
+                        <a href="404page.html" class="shop-now-btn">Shop Now</a>
+                    </div>
+                </div>
+                <div class="category-offer-card">
+                    <div class="category-image">
+                        <img src="./assets/prod-carrot.webp" alt="Vegetables">
+                    </div>
+                    <div class="category-overlay">
+                        <h3>Fresh Vegetables</h3>
+                        <p>Up to 35% OFF</p>
+                        <a href="404page.html" class="shop-now-btn">Shop Now</a>
+                    </div>
+                </div>
+                <div class="category-offer-card">
+                    <div class="category-image">
+                        <img src="./assets/cat3.webp" alt="Dairy">
+                    </div>
+                    <div class="category-overlay">
+                        <h3>Dairy & Eggs</h3>
+                        <p>Up to 50% OFF</p>
+                        <a href="404page.html" class="shop-now-btn">Shop Now</a>
+                    </div>
+                </div>
+                <div class="category-offer-card">
+                    <div class="category-image">
+                        <img src="./assets/cat1.webp" alt="Bakery">
+                    </div>
+                    <div class="category-overlay">
+                        <h3>Bakery Items</h3>
+                        <p>Up to 25% OFF</p>
+                        <a href="404page.html" class="shop-now-btn">Shop Now</a>
+                    </div>
+                </div>
+                <div class="category-offer-card">
+                    <div class="category-image">
+                        <img src="./assets/shop12.webp" alt="Beverages">
+                    </div>
+                    <div class="category-overlay">
+                        <h3>Beverages</h3>
+                        <p>Up to 30% OFF</p>
+                        <a href="404page.html" class="shop-now-btn">Shop Now</a>
+                    </div>
+                </div>
+                <div class="category-offer-card">
+                    <div class="category-image">
+                        <img src="./assets/cat8.webp" alt="Snacks">
+                    </div>
+                    <div class="category-overlay">
+                        <h3>Snacks</h3>
+                        <p>Up to 20% OFF</p>
+                        <a href="404page.html" class="shop-now-btn">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bundle-offers-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fa-solid fa-box-open"></i> Bundle & Save</h2>
+            <div class="bundle-grid">
+                <div class="bundle-card">
+                    <div class="bundle-image">
+                        <img src="./assets/bundle1.webp" alt="Healthy Breakfast">
+                        <span class="bundle-badge">Best Value</span>
+                    </div>
+                    <div class="bundle-content">
+                        <h3>Healthy Breakfast Bundle</h3>
+                        <p>Eggs, Bread, Milk, & Fresh Fruits</p>
+                        <div class="bundle-price">
+                            <span class="price">$24.99</span>
+                            <span class="original-price">$35.99</span>
+                            <span class="save-tag">Save 30%</span>
+                        </div>
+                        <button onclick="window.location.href='404page.html'" class="bundle-btn">Add Bundle</button>
+                    </div>
+                </div>
+                <div class="bundle-card">
+                    <div class="bundle-image">
+                        <img src="./assets/bundle2.webp" alt="Organic Essentials">
+                    </div>
+                    <div class="bundle-content">
+                        <h3>Organic Essentials Box</h3>
+                        <p>Vegetables, Fruits & Grains</p>
+                        <div class="bundle-price">
+                            <span class="price">$29.99</span>
+                            <span class="original-price">$42.99</span>
+                            <span class="save-tag">Save 30%</span>
+                        </div>
+                        <button onclick="window.location.href='404page.html'" class="bundle-btn">Add Bundle</button>
+                    </div>
+                </div>
+                <div class="bundle-card">
+                    <div class="bundle-image">
+                        <img src="./assets/bundle3.webp" alt="Weekly Meal Prep">
+                        <span class="bundle-badge">Popular</span>
+                    </div>
+                    <div class="bundle-content">
+                        <h3>Weekly Meal Prep Kit</h3>
+                        <p>Fresh produce for 7 days</p>
+                        <div class="bundle-price">
+                            <span class="price">$49.99</span>
+                            <span class="original-price">$69.99</span>
+                            <span class="save-tag">Save 28%</span>
+                        </div>
+                        <button onclick="window.location.href='404page.html'" class="bundle-btn">Add Bundle</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                <h2>Never Miss a Deal!</h2>
+                <p>Subscribe to get exclusive offers and flash sales delivered to your inbox</p>
+                <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+                <div class="newsletter-benefits">
+                    <span><i class="fa-solid fa-check"></i> Early access to sales</span>
+                    <span><i class="fa-solid fa-check"></i> Exclusive coupons</span>
+                    <span><i class="fa-solid fa-check"></i> No spam, ever</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col brand-col">
+                <img src="./assets/Stackly-logo-green.webp" alt="logo" class="logo">
+                <p class="footer-desc">Your neighborhood organic grocery store, delivering fresh farm produce straight
+                    to your door.</p>
+                <div class="social-links">
+                    <a href="404page.html" class="social-icon" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="404page.html" class="social-icon" aria-label="Twitter">
+                        <i class="fab fa-x-twitter"></i> </a>
+                    <a href="404page.html" class="social-icon" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home </a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="404page.html">Fresh Produce</a></li>
+                    <li><a href="404page.html">Dairy & Eggs</a></li>
+                    <li><a href="404page.html">Bakery</a></li>
+                    <li><a href="404page.html">Organic Meats</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4 class="footer-heading">Contact Us</h4>
+                <ul class="footer-info">
+                    <li><span class="material-icons">location_on</span> Stackly Phase1, Tamil Nadu</li>
+                    <li><span class="material-icons">call</span> +91 9876543210</li>
+                    <li><span class="material-icons">mail</span> support@thestackly.com</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 All rights reserved.</p>
+            <div class="payment-methods">
+                <span class="material-icons">credit_card</span>
+                <span class="material-icons">payments</span>
+                <span class="material-icons">account_balance_wallet</span>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function startCountdown() {
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            let days = 2, hours = 14, minutes = 35, seconds = 42;
+
+            setInterval(() => {
+                seconds--;
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                }
+                if (minutes < 0) {
+                    minutes = 59;
+                    hours--;
+                }
+                if (hours < 0) {
+                    hours = 23;
+                    days--;
+                }
+
+                daysEl.textContent = days.toString().padStart(2, '0');
+                hoursEl.textContent = hours.toString().padStart(2, '0');
+                minutesEl.textContent = minutes.toString().padStart(2, '0');
+                secondsEl.textContent = seconds.toString().padStart(2, '0');
+            }, 1000);
+        }
+
+        function startFlashTimer() {
+            const flashTimerEl = document.getElementById('flashTimer');
+            let hours = 4, minutes = 23, seconds = 15;
+
+            setInterval(() => {
+                seconds--;
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                }
+                if (minutes < 0) {
+                    minutes = 59;
+                    hours--;
+                }
+                if (hours < 0) {
+                    hours = 4;
+                    minutes = 23;
+                    seconds = 15;
+                }
+
+                flashTimerEl.textContent =
+                    hours.toString().padStart(2, '0') + ':' +
+                    minutes.toString().padStart(2, '0') + ':' +
+                    seconds.toString().padStart(2, '0');
+            }, 1000);
+        }
+
+        function copyCode(button, code) {
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = button.innerHTML;
+
+                button.innerHTML = "Copied!";
+                button.disabled = true;
+
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                }, 1500);
+            });
+        }
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            window.location.href = '404page.html';
+            input.value = '';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            startCountdown();
+            startFlashTimer();
+            initMobileMenu();
+
+            gsap.fromTo('.offers-title',
+                { opacity: 0, y: 50 },
+                { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
+            );
+
+            gsap.fromTo('.promo-card',
+                { opacity: 0, y: 30 },
+                {
+                    opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power2.out",
+                    scrollTrigger: { trigger: '.promo-codes-grid', start: 'top 80%' }
+                }
+            );
+
+            gsap.fromTo('.flash-deal-card',
+                { opacity: 0, scale: 0.9 },
+                {
+                    opacity: 1, scale: 1, duration: 0.5, stagger: 0.1, ease: "back.out(1.7)",
+                    scrollTrigger: { trigger: '.flash-deals-grid', start: 'top 80%' }
+                }
+            );
+        });
+    </script>
+</body>
+
+</html>

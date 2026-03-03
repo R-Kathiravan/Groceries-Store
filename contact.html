@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Groceries Store</title>
+    <meta name="description" content="Get in touch with Stackly. We'd love to hear from you!" />
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="contact.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="announce-bar">
+        <span><i class="fa-solid fa-bolt"></i> Free delivery on your first 3 orders &nbsp;·&nbsp; Use code
+            <strong>STACK30</strong> for 30% off &nbsp;·&nbsp; <i class="fa-solid fa-clock"></i> Delivering in as fast
+            as <strong>10 mins</strong></span>
+    </div>
+
+    <header id="header">
+        <div class="head-cls">
+            <a href="index.html">
+                <img src="./assets/Stackly-logo-green.webp" alt="Logo" class="logo">
+            </a>
+            <div class="menu-overlay" id="menuOverlay"></div>
+            <nav class="menu-items" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="offers.html">Offers</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <div class="close-btn material-icons" id="closeMenu">close</div>
+                <div class="head-btn mob-view">
+                    <a href="login.html" class="nav-icon-btn"><i class="fa-regular fa-user"></i> Login</a>
+                    <a href="dashboard.html" class="cart-btn" id="cartNavBtn">
+                        <i class="material-icons">dashboard</i>
+                        <span class="cart-count" id="cartCount" style="display:none">0</span>
+                        Dashboard
+                    </a>
+                </div>
+            </nav>
+            <div class="head-btn">
+                <a href="login.html" class="nav-icon-btn"><i class="fa-regular fa-user"></i></a>
+                <a href="dashboard.html" class="cart-btn" id="cartNavBtn">
+                    <i class="material-icons">dashboard</i>
+                    <span class="cart-count" id="cartCount" style="display:none">0</span>
+                    Dashboard
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="hamburger-icon material-icons">menu</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="contact-hero">
+        <div class="contact-hero-content">
+            <h1 class="contact-title">Get In Touch</h1>
+            <p class="contact-subtitle">We'd love to hear from you! Send us a message and we'll respond as soon as
+                possible.</p>
+            <div class="contact-breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>Contact Us</span>
+            </div>
+        </div>
+        <div class="contact-hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="contact-cards-grid">
+                <div class="contact-info-card">
+                    <div class="contact-card-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3>Visit Us</h3>
+                    <p>Stackly Phase 1, Salem<br>Tamil Nadu, India</p>
+                    <a href="404page.html" class="contact-card-link">Get Directions <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-card-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <h3>Call Us</h3>
+                    <p>+91 9876543210<br>+91 9876543211</p>
+                    <a href="404page.html" class="contact-card-link">Call Now <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-card-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <h3>Email Us</h3>
+                    <p>support@thestackly.com<br>info@thestackly.com</p>
+                    <a href="404page.html" class="contact-card-link">Send Email <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-card-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3>Working Hours</h3>
+                    <p>Mon - Sat: 7AM - 10PM<br>Sunday: 8AM - 8PM</p>
+                    <a href="404page.html" class="contact-card-link">View Schedule <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-form-section">
+        <div class="container">
+            <div class="contact-form-grid">
+                <div class="contact-form-wrapper">
+                    <h2 class="section-heading">Send Us a Message</h2>
+                    <p class="section-subheading">Fill out the form below and we'll get back to you within 24 hours.</p>
+
+                    <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name <span class="required">*</span></label>
+                                <input type="text" id="firstName" placeholder="John" minlength="2" maxlength="50"
+                                    pattern="[A-Za-z\s]+" required>
+                                <span class="error-message">Please enter a valid first name (2-50 characters, letters
+                                    only)</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name <span class="required">*</span></label>
+                                <input type="text" id="lastName" placeholder="Doe" minlength="2" maxlength="50"
+                                    pattern="[A-Za-z\s]+" required>
+                                <span class="error-message">Please enter a valid last name (2-50 characters, letters
+                                    only)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" placeholder="john@example.com" required>
+                                <span class="error-message">Please enter a valid email address</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="number" id="phone" placeholder="+91 9876543210"
+                                    pattern="[\+\d\s\-()]{10,}">
+                                <span class="error-message">Please enter a valid phone number (at least 10
+                                    digits)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject <span class="required">*</span></label>
+                            <select id="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="order">Order Related</option>
+                                <option value="delivery">Delivery Issue</option>
+                                <option value="product">Product Query</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="error-message">Please select a subject</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message <span class="required">*</span></label>
+                            <textarea id="message" rows="5" placeholder="Tell us more about your inquiry..."
+                                minlength="20" maxlength="1000" required></textarea>
+                            <span class="error-message">Please enter a message (20-1000 characters)</span>
+                            <span class="char-count"><span id="charCount">0</span>/1000</span>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="newsletter">
+                            <label for="newsletter">Subscribe to our newsletter for updates and exclusive offers</label>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <span>Send Message</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+                <div class="contact-map-wrapper">
+                    <h2 class="section-heading">Find Us</h2>
+                    <p class="section-subheading">Visit our store or warehouse</p>
+
+                    <div class="map-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3907.1616098770783!2d78.17140487459903!3d11.68295658852636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3babefef7fd970bb%3A0xe11aef1a71994f9!2sStackly!5e0!3m2!1sen!2sin!4v1771822523831!5m2!1sen!2sin"
+                            style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+                        <div class="map-placeholder">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>Stackly Phase 1, Tamil Nadu</span>
+                            <a href="404page.html" class="btn-outline-custom">Get Direction</a>
+                        </div>
+                    </div>
+                    <div class="additional-info">
+                        <div class="info-item">
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <div>
+                                <h4>Fast Delivery</h4>
+                                <p>Delivery within 10 mins in select areas</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-headset"></i>
+                            <div>
+                                <h4>24/7 Support</h4>
+                                <p>Round the clock customer support</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <div>
+                                <h4>Secure Shopping</h4>
+                                <p>100% secure payment gateway</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-heading center">Frequently Asked Questions</h2>
+            <p class="section-subheading center">Find answers to common questions</p>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What are your delivery hours?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We deliver from 7 AM to 10 PM on weekdays and 8 AM to 8 PM on Sundays. Orders placed during
+                            these hours will be delivered within 10-30 minutes depending on your location.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How do I track my order?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>You can track your order in real-time through our mobile app or website. Simply go to "My
+                            Orders" and click on the order you want to track. You'll see the delivery status and
+                            estimated arrival time.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What is your return policy?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We offer a 100% satisfaction guarantee. If you're not happy with any product, you can return
+                            it within 24 hours of delivery for a full refund or replacement. Contact our support team to
+                            initiate a return.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do you offer same-day delivery?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! We offer super-fast delivery within 10-30 minutes for orders placed before 9 PM.
+                            Delivery times may vary based on your location and order volume.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How can I become a vendor partner?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We're always looking for quality vendors! Please fill out the contact form with "Partnership"
+                            as the subject, and our business development team will get in touch with you within 2-3
+                            business days.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is there a minimum order value?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, the minimum order value is ₹99 for regular delivery. For express delivery (within 10
+                            mins), the minimum order is ₹199. Delivery is free for orders above ₹299.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="social-section">
+        <div class="container">
+            <h2 class="section-heading center">Connect With Us</h2>
+            <p class="section-subheading center">Follow us on social media for updates, offers, and more</p>
+
+            <div class="social-links-grid">
+                <a href="404page.html" class="social-link facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <span>Facebook</span>
+                    <p>12K Followers</p>
+                </a>
+                <a href="404page.html" class="social-link twitter">
+                    <i class="fa-brands fa-x-twitter"></i>
+                    <span>Twitter</span>
+                    <p>8K Followers</p>
+                </a>
+                <a href="404page.html" class="social-link instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram</span>
+                    <p>25K Followers</p>
+                </a>
+                <a href="404page.html" class="social-link youtube">
+                    <i class="fa-brands fa-youtube"></i>
+                    <span>YouTube</span>
+                    <p>50K Subscribers</p>
+                </a>
+                <a href="404page.html" class="social-link linkedin">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                    <span>LinkedIn</span>
+                    <p>5K Connections</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="contact-newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <h2>Stay Updated!</h2>
+                <p>Subscribe to our newsletter for exclusive offers and updates</p>
+                <form class="newsletter-form-inline" onsubmit="handleNewsletter(event)">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col brand-col">
+                <img src="./assets/Stackly-logo-green.webp" alt="logo" class="logo">
+                <p class="footer-desc">Your neighborhood organic grocery store, delivering fresh farm produce straight
+                    to your door.</p>
+                <div class="social-links">
+                    <a href="404page.html" class="social-icon" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="404page.html" class="social-icon" aria-label="Twitter">
+                        <i class="fab fa-x-twitter"></i> </a>
+                    <a href="404page.html" class="social-icon" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home </a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="404page.html">Fresh Produce</a></li>
+                    <li><a href="404page.html">Dairy & Eggs</a></li>
+                    <li><a href="404page.html">Bakery</a></li>
+                    <li><a href="404page.html">Organic Meats</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4 class="footer-heading">Contact Us</h4>
+                <ul class="footer-info">
+                    <li><span class="material-icons">location_on</span> Stackly Phase1, Tamil Nadu</li>
+                    <li><span class="material-icons">call</span> +91 9876543210</li>
+                    <li><span class="material-icons">mail</span> support@thestackly.com</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 All rights reserved.</p>
+            <div class="payment-methods">
+                <span class="material-icons">credit_card</span>
+                <span class="material-icons">payments</span>
+                <span class="material-icons">account_balance_wallet</span>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const form = document.getElementById('contactForm');
+        const firstName = document.getElementById('firstName');
+        const lastName = document.getElementById('lastName');
+        const email = document.getElementById('email');
+        const phone = document.getElementById('phone');
+        const subject = document.getElementById('subject');
+        const message = document.getElementById('message');
+        const charCount = document.getElementById('charCount');
+
+        const fields = [firstName, lastName, email, phone, subject, message];
+
+        fields.forEach(field => {
+            field.addEventListener('blur', () => validateField(field));
+            field.addEventListener('input', () => {
+                if (field.classList.contains('error')) {
+                    validateField(field);
+                }
+            });
+        });
+
+        message.addEventListener('input', () => {
+            charCount.textContent = message.value.length;
+            if (message.value.length > 1000) {
+                message.value = message.value.substring(0, 1000);
+            }
+        });
+
+        function validateField(field) {
+            const value = field.value.trim();
+            let isValid = true;
+            let errorMessage = '';
+
+            field.classList.remove('error', 'valid');
+            const formGroup = field.closest('.form-group');
+            const errorSpan = formGroup.querySelector('.error-message');
+
+            if (field.hasAttribute('required') && !value) {
+                isValid = false;
+                errorMessage = 'This field is required';
+            }
+
+            if (field === firstName && value) {
+                const pattern = /^[A-Za-z\s]{2,50}$/;
+                if (!pattern.test(value)) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid first name (2-50 characters, letters only)';
+                }
+            }
+
+            if (field === lastName && value) {
+                const pattern = /^[A-Za-z\s]{2,50}$/;
+                if (!pattern.test(value)) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid last name (2-50 characters, letters only)';
+                }
+            }
+
+            if (field === email && value) {
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(value)) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid email address';
+                }
+            }
+
+            if (field === phone && value) {
+                const phonePattern = /^[\+\d\s\-()]{10,}$/;
+                if (!phonePattern.test(value)) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid phone number (at least 10 digits)';
+                }
+            }
+
+            if (field === subject && field.hasAttribute('required') && !value) {
+                isValid = false;
+                errorMessage = 'Please select a subject';
+            }
+
+            if (field === message && value) {
+                if (value.length < 20) {
+                    isValid = false;
+                    errorMessage = 'Please enter at least 20 characters';
+                } else if (value.length > 1000) {
+                    isValid = false;
+                    errorMessage = 'Message cannot exceed 1000 characters';
+                }
+            }
+
+            if (!isValid) {
+                field.classList.add('error');
+                if (errorSpan) {
+                    errorSpan.textContent = errorMessage;
+                    errorSpan.style.display = 'block';
+                }
+            } else if (value) {
+                field.classList.add('valid');
+                if (errorSpan) {
+                    errorSpan.style.display = 'none';
+                }
+            }
+
+            return isValid;
+        }
+        function handleContactSubmit(e) {
+            e.preventDefault();
+
+            let isFormValid = true;
+
+            fields.forEach(field => {
+                if (!validateField(field)) {
+                    isFormValid = false;
+                }
+            });
+
+            if (!isFormValid) {
+                const firstError = form.querySelector('.error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstError.focus();
+                }
+                return;
+            }
+
+            const firstNameVal = firstName.value;
+            const emailVal = email.value;
+
+            alert(`Thank you, ${firstNameVal}! Your message has been sent. We'll respond to ${emailVal} within 24 hours.`);
+            e.target.reset();
+
+            fields.forEach(field => {
+                field.classList.remove('valid', 'error');
+            });
+
+            charCount.textContent = '0';
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(input.value)) {
+                alert('Please enter a valid email address');
+                input.focus();
+                return;
+            }
+            window.location.href = '404page.html';
+            input.value = '';
+        }
+
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const item = this.parentElement;
+                const isActive = item.classList.contains('active');
+
+                document.querySelectorAll('.faq-item').forEach(faq => {
+                    faq.classList.remove('active');
+                    faq.querySelector('.faq-answer').style.maxHeight = null;
+                });
+
+                if (!isActive) {
+                    item.classList.add('active');
+                    const answer = item.querySelector('.faq-answer');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.fromTo('.contact-title',
+                { opacity: 0, y: 50 },
+                { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
+            );
+
+            gsap.fromTo('.contact-subtitle',
+                { opacity: 0, y: 30 },
+                { opacity: 1, y: 0, duration: 0.8, delay: 0.2, ease: "power3.out" }
+            );
+
+            gsap.fromTo('.contact-info-card',
+                { opacity: 0, y: 40 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.6,
+                    stagger: 0.1,
+                    ease: "power2.out",
+                    scrollTrigger: { trigger: '.contact-info-section', start: 'top 80%' }
+                }
+            );
+
+            gsap.fromTo('.contact-form-wrapper',
+                { opacity: 0, x: -30 },
+                {
+                    opacity: 1,
+                    x: 0,
+                    duration: 0.8,
+                    ease: "power2.out",
+                    scrollTrigger: { trigger: '.contact-form-section', start: 'top 80%' }
+                }
+            );
+
+            gsap.fromTo('.contact-map-wrapper',
+                { opacity: 0, x: 30 },
+                {
+                    opacity: 1,
+                    x: 0,
+                    duration: 0.8,
+                    ease: "power2.out",
+                    scrollTrigger: { trigger: '.contact-form-section', start: 'top 80%' }
+                }
+            );
+
+            gsap.fromTo('.faq-item',
+                { opacity: 0, y: 20 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.5,
+                    stagger: 0.1,
+                    ease: "power2.out",
+                    scrollTrigger: { trigger: '.faq-section', start: 'top 80%' }
+                }
+            );
+
+            gsap.fromTo('.social-link',
+                { opacity: 0, scale: 0.8 },
+                {
+                    opacity: 1,
+                    scale: 1,
+                    duration: 0.5,
+                    stagger: 0.1,
+                    ease: "back.out(1.7)",
+                    scrollTrigger: { trigger: '.social-section', start: 'top 80%' }
+                }
+            );
+
+            initMobileMenu();
+        });
+    </script>
+</body>
+
+</html>

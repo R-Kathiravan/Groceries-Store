@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up - Groceries Store</title>
+    <meta name="description"
+        content="Login or sign up to your Stackly account for exclusive deals and faster checkout." />
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="announce-bar">
+        <span><i class="fa-solid fa-bolt"></i> Free delivery on your first 3 orders &nbsp;·&nbsp; Use code
+            <strong>STACK30</strong> for 30% off &nbsp;·&nbsp; <i class="fa-solid fa-clock"></i> Delivering in as fast
+            as <strong>10 mins</strong></span>
+    </div>
+
+    <header id="header">
+        <div class="head-cls">
+            <a href="index.html">
+                <img src="./assets/Stackly-logo-green.webp" alt="Logo" class="logo">
+            </a>
+            <div class="menu-overlay" id="menuOverlay"></div>
+            <nav class="menu-items" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="offers.html">Offers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <div class="close-btn material-icons" id="closeMenu">close</div>
+                <div class="head-btn mob-view">
+                    <a href="login.html" class="nav-icon-btn"><i class="fa-regular fa-user"></i> Login</a>
+                    <a href="dashboard.html" class="cart-btn" id="cartNavBtn">
+                        <i class="material-icons">dashboard</i>
+                        <span class="cart-count" id="cartCount" style="display:none">0</span>
+                        Dashboard
+                    </a>
+                </div>
+            </nav>
+            <div class="head-btn">
+                <a href="login.html" class="nav-icon-btn active"><i class="fa-regular fa-user"></i></a>
+                <a href="dashboard.html" class="cart-btn" id="cartNavBtn">
+                    <i class="material-icons">dashboard</i>
+                    <span class="cart-count" id="cartCount" style="display:none">0</span>
+                    Dashboard
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="hamburger-icon material-icons">menu</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="auth-hero">
+        <div class="auth-hero-content">
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Login to your account or create a new one</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>Login</span>
+            </div>
+        </div>
+        <div class="auth-hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+    </section>
+
+    <section class="auth-section">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="signup">Sign Up</button>
+                </div>
+
+                <form class="auth-form active" id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address <span class="required">*</span></label>
+                        <input type="email" id="loginEmail" name="email" placeholder="Enter your email" required
+                            minlength="5">
+                        <span class="error-message">Please enter a valid email address</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password <span class="required">*</span></label>
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword" name="password" placeholder="Enter your password"
+                                required minlength="6">
+                            <button type="button" class="password-toggle" data-target="loginPassword">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message">Password must be at least 6 characters</span>
+                    </div>
+
+                    <div class="auth-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="rememberMe" name="remember">
+                            <label for="rememberMe">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-link" data-tab="forgot">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        <i class="fa-solid fa-sign-in-alt"></i> Login
+                    </button>
+
+                    <div class="auth-divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <a href="404page.html" type="button" class="social-btn google">
+                            <i class="fa-brands fa-google"></i>
+                        </a>
+                        <a href="404page.html" class="social-btn facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="404page.html" class="social-btn apple">
+                            <i class="fa-brands fa-apple"></i>
+                        </a>
+                    </div>
+                </form>
+
+                <form class="auth-form" id="signupForm" novalidate>
+                    <div class="form-group">
+                        <label for="signupName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="signupName" name="name" placeholder="Enter your full name" required
+                            minlength="2" maxlength="50" pattern="[a-zA-Z\s]+">
+                        <span class="error-message">Please enter a valid name (letters only, 2-50 characters)</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address <span class="required">*</span></label>
+                        <input type="email" id="signupEmail" name="email" placeholder="Enter your email" required
+                            minlength="5">
+                        <span class="error-message">Please enter a valid email address</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPhone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="signupPhone" name="phone" placeholder="Enter your phone number" required
+                            pattern="[0-9]{10,}" minlength="10">
+                        <span class="error-message">Please enter a valid phone number (at least 10 digits)</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword">Password <span class="required">*</span></label>
+                        <div class="password-wrapper">
+                            <input type="password" id="signupPassword" name="password" placeholder="Create a password"
+                                required minlength="8">
+                            <button type="button" class="password-toggle" data-target="signupPassword">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message">Password must be at least 8 characters</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupConfirm">Confirm Password <span class="required">*</span></label>
+                        <div class="password-wrapper">
+                            <input type="password" id="signupConfirm" name="confirm" placeholder="Confirm your password"
+                                required>
+                            <button type="button" class="password-toggle" data-target="signupConfirm">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message">Passwords do not match</span>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        <i class="fa-solid fa-user-plus"></i> Create Account
+                    </button>
+
+                    <p class="terms-text">
+                        By creating an account, you agree to our
+                        <a href="404page.html">Terms of Service</a> and
+                        <a href="404page.html">Privacy Policy</a>
+                    </p>
+
+                    <div class="auth-divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <a href="404page.html" class="social-btn google">
+                            <i class="fa-brands fa-google"></i>
+                        </a>
+                        <a href="404page.html" class="social-btn facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="404page.html" class="social-btn apple">
+                            <i class="fa-brands fa-apple"></i>
+                        </a>
+                    </div>
+                </form>
+
+                <form class="auth-form" id="forgotForm" novalidate>
+                    <div class="forgot-header">
+                        <div class="forgot-icon">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+                        <h2>Reset Your Password</h2>
+                        <p>Enter your email address and we'll send you a link to reset your password.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="forgotEmail">Email Address <span class="required">*</span></label>
+                        <input type="email" id="forgotEmail" name="email" placeholder="Enter your registered email"
+                            required minlength="5">
+                        <span class="error-message">Please enter a valid email address</span>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        <i class="fa-solid fa-paper-plane"></i> Send Reset Link
+                    </button>
+
+                    <div class="back-to-login active">
+                        <a href="#" data-tab="login">← Back to Login</a>
+                    </div>
+                </form>
+                <form class="auth-form" id="resetForm" novalidate>
+                    <div class="forgot-header">
+                        <div class="forgot-icon success">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h2>Create New Password</h2>
+                        <p>Your email has been verified. Create a new password for your account.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword">New Password <span class="required">*</span></label>
+                        <div class="password-wrapper">
+                            <input type="password" id="newPassword" name="newPassword"
+                                placeholder="Create a new password" required minlength="8">
+                            <button type="button" class="password-toggle" data-target="newPassword">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message">Password must be at least 8 characters</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword" name="confirmPassword"
+                                placeholder="Confirm your new password" required>
+                            <button type="button" class="password-toggle" data-target="confirmPassword">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message">Passwords do not match</span>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        <i class="fa-solid fa-lock"></i> Reset Password
+                    </button>
+
+                    <div class="back-to-login active">
+                        <a href="#" data-tab="login">← Back to Login</a>
+                    </div>
+                </form>
+
+                <div class="auth-success" id="authSuccess">
+                    <div class="success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 id="successTitle">Welcome!</h3>
+                    <p id="successMessage">Redirecting to your account...</p>
+                    <button type="button" class="auth-submit" id="successBtn">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col brand-col">
+                <img src="./assets/Stackly-logo-green.webp" alt="logo" class="logo">
+                <p class="footer-desc">Your neighborhood organic grocery store, delivering fresh farm produce straight
+                    to your door.</p>
+                <div class="social-links">
+                    <a href="404page.html" class="social-icon" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="404page.html" class="social-icon" aria-label="Twitter">
+                        <i class="fab fa-x-twitter"></i> </a>
+                    <a href="404page.html" class="social-icon" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home </a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="404page.html">Fresh Produce</a></li>
+                    <li><a href="404page.html">Dairy & Eggs</a></li>
+                    <li><a href="404page.html">Bakery</a></li>
+                    <li><a href="404page.html">Organic Meats</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4 class="footer-heading">Contact Us</h4>
+                <ul class="footer-info">
+                    <li><span class="material-icons">location_on</span> Stackly Phase1, Tamil Nadu</li>
+                    <li><span class="material-icons">call</span> +91 9876543210</li>
+                    <li><span class="material-icons">mail</span> support@thestackly.com</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 All rights reserved.</p>
+            <div class="payment-methods">
+                <span class="material-icons">credit_card</span>
+                <span class="material-icons">payments</span>
+                <span class="material-icons">account_balance_wallet</span>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+
+        authTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.tab;
+
+                authTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                authForms.forEach(form => {
+                    form.classList.remove('active');
+                    if (form.id === target + 'Form') {
+                        form.classList.add('active');
+                    }
+                });
+
+                document.getElementById('authSuccess').classList.remove('active');
+            });
+        });
+
+        document.querySelectorAll('[data-tab]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = el.dataset.tab;
+
+                authTabs.forEach(t => t.classList.remove('active'));
+                const targetTab = document.querySelector(`.auth-tab[data-tab="${target}"]`);
+                if (targetTab) targetTab.classList.add('active');
+
+                authForms.forEach(form => form.classList.remove('active'));
+                const targetForm = document.getElementById(target + 'Form');
+                if (targetForm) targetForm.classList.add('active');
+            });
+        });
+
+        const forgotForm = document.getElementById('forgotForm');
+        const forgotEmail = document.getElementById('forgotEmail');
+
+        forgotEmail.addEventListener('blur', function () {
+            this.dataset.touched = 'true';
+            validateField(this, validateEmail);
+        });
+
+        forgotEmail.addEventListener('input', function () {
+            if (this.dataset.touched === 'true') {
+                validateField(this, validateEmail);
+            }
+        });
+
+        forgotForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            forgotEmail.dataset.touched = 'true';
+            const isEmailValid = validateField(forgotEmail, validateEmail);
+
+            if (isEmailValid) {
+                window.location.href = '404page.html';
+            }
+        });
+
+        const resetForm = document.getElementById('resetForm');
+        const newPassword = document.getElementById('newPassword');
+        const confirmPassword = document.getElementById('confirmPassword');
+
+        newPassword.addEventListener('blur', function () {
+            this.dataset.touched = 'true';
+            validateField(this, validatePassword);
+        });
+
+        newPassword.addEventListener('input', function () {
+            if (this.dataset.touched === 'true') {
+                validateField(this, validatePassword);
+            }
+        });
+
+        confirmPassword.addEventListener('blur', function () {
+            this.dataset.touched = 'true';
+            validateField(this, (value) => value === newPassword.value);
+        });
+
+        confirmPassword.addEventListener('input', function () {
+            if (this.dataset.touched === 'true') {
+                validateField(this, (value) => value === newPassword.value);
+            }
+        });
+
+        newPassword.addEventListener('input', () => {
+            if (confirmPassword.dataset.touched === 'true') {
+                validateField(confirmPassword, (value) => value === newPassword.value);
+            }
+        });
+
+        resetForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            newPassword.dataset.touched = 'true';
+            confirmPassword.dataset.touched = 'true';
+
+            const isPasswordValid = validateField(newPassword, validatePassword);
+            const isConfirmValid = validateField(confirmPassword, (value) => value === newPassword.value);
+
+            if (isPasswordValid && isConfirmValid) {
+                document.getElementById('successTitle').textContent = 'Password Reset!';
+                document.getElementById('successMessage').textContent = 'Your password has been successfully reset. You can now login with your new password.';
+
+                authForms.forEach(form => form.classList.remove('active'));
+                document.getElementById('authSuccess').classList.add('active');
+
+                authTabs.forEach(t => t.classList.remove('active'));
+                document.querySelector('.auth-tab[data-tab="login"]').classList.add('active');
+            }
+        });
+
+        document.querySelectorAll('.password-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.dataset.target;
+                const input = document.getElementById(targetId);
+                const icon = btn.querySelector('i');
+
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        });
+
+        function validateField(input, validationFn) {
+            const value = input.value.trim();
+            const formGroup = input.closest('.form-group');
+
+            input.classList.remove('error', 'valid');
+
+            if (validationFn(value)) {
+                input.classList.add('valid');
+                return true;
+            } else {
+                if (value.length > 0 || input.dataset.touched === 'true') {
+                    input.classList.add('error');
+                }
+                return false;
+            }
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validateName(name) {
+            return name.length >= 2 && name.length <= 50 && /^[a-zA-Z\s]+$/.test(name);
+        }
+
+        function validatePhone(phone) {
+            return /^[0-9]{10,}$/.test(phone);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 8;
+        }
+
+        const loginForm = document.getElementById('loginForm');
+        const loginEmail = document.getElementById('loginEmail');
+        const loginPassword = document.getElementById('loginPassword');
+
+        loginEmail.addEventListener('blur', function () {
+            this.dataset.touched = 'true';
+            validateField(this, validateEmail);
+        });
+
+        loginEmail.addEventListener('input', function () {
+            if (this.dataset.touched === 'true') {
+                validateField(this, validateEmail);
+            }
+        });
+
+        loginPassword.addEventListener('blur', function () {
+            this.dataset.touched = 'true';
+            validateField(this, validatePassword);
+        });
+
+        loginPassword.addEventListener('input', function () {
+            if (this.dataset.touched === 'true') {
+                validateField(this, validatePassword);
+            }
+        });
+
+        loginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            loginEmail.dataset.touched = 'true';
+            loginPassword.dataset.touched = 'true';
+
+            const isEmailValid = validateField(loginEmail, validateEmail);
+            const isPasswordValid = validateField(loginPassword, validatePassword);
+
+            if (isEmailValid && isPasswordValid) {
+                window.location.href = '404page.html'
+            }
+        });
+
+        const signupForm = document.getElementById('signupForm');
+        const signupName = document.getElementById('signupName');
+        const signupEmail = document.getElementById('signupEmail');
+        const signupPhone = document.getElementById('signupPhone');
+        const signupPassword = document.getElementById('signupPassword');
+        const signupConfirm = document.getElementById('signupConfirm');
+
+        signupName.addEventListener('blur', function () {
+            this.dataset.touched = 'true';
+            validateField(this, validateName);
+        });
+
+        signupName.addEventListener('input', function () {
+            if (this.dataset.touched === 'true') {
+                validateField(this, validateName);
+            }
+        });
+
+        signupEmail.addEventListener('blur', function () {
+            this.dataset.touched = 'true';
+            validateField(this, validateEmail);
+        });
+
+        signupEmail.addEventListener('input', function () {
+            if (this.dataset.touched === 'true') {
+                validateField(this, validateEmail);
+            }
+        });
+
+        signupPhone.addEventListener('blur', function () {
+            this.dataset.touched = 'true';
+            validateField(this, validatePhone);
+        });
+
+        signupPhone.addEventListener('input', function () {
+            if (this.dataset.touched === 'true') {
+                validateField(this, validatePhone);
+            }
+        });
+
+        signupPassword.addEventListener('blur', function () {
+            this.dataset.touched = 'true';
+            validateField(this, validatePassword);
+        });
+
+        signupPassword.addEventListener('input', function () {
+            if (this.dataset.touched === 'true') {
+                validateField(this, validatePassword);
+            }
+        });
+
+        signupConfirm.addEventListener('blur', function () {
+            this.dataset.touched = 'true';
+            validateField(this, (value) => value === signupPassword.value);
+        });
+
+        signupConfirm.addEventListener('input', function () {
+            if (this.dataset.touched === 'true') {
+                validateField(this, (value) => value === signupPassword.value);
+            }
+        });
+
+        signupPassword.addEventListener('input', () => {
+            if (signupConfirm.dataset.touched === 'true') {
+                validateField(signupConfirm, (value) => value === signupPassword.value);
+            }
+        });
+
+        signupForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            signupName.dataset.touched = 'true';
+            signupEmail.dataset.touched = 'true';
+            signupPhone.dataset.touched = 'true';
+            signupPassword.dataset.touched = 'true';
+            signupConfirm.dataset.touched = 'true';
+
+            const isNameValid = validateField(signupName, validateName);
+            const isEmailValid = validateField(signupEmail, validateEmail);
+            const isPhoneValid = validateField(signupPhone, validatePhone);
+            const isPasswordValid = validateField(signupPassword, validatePassword);
+            const isConfirmValid = validateField(signupConfirm, (value) => value === signupPassword.value);
+
+            if (isNameValid && isEmailValid && isPhoneValid && isPasswordValid && isConfirmValid) {
+                window.location.href = '404page.html'
+            }
+        });
+
+        function showSuccess(title, message) {
+            document.getElementById('successTitle').textContent = title;
+            document.getElementById('successMessage').textContent = message;
+
+            authForms.forEach(form => form.classList.remove('active'));
+
+            document.getElementById('authSuccess').classList.add('active');
+
+            const isLogin = title.includes('Login');
+            authTabs.forEach(tab => {
+                tab.classList.remove('active');
+                if ((isLogin && tab.dataset.tab === 'login') || (!isLogin && tab.dataset.tab === 'signup')) {
+                    tab.classList.add('active');
+                }
+            });
+        }
+
+        document.getElementById('successBtn').addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initMobileMenu();
+        });
+    </script>
+</body>
+
+</html>

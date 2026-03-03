@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Groceries Store</title>
+    <meta name="description" content="Browse fresh groceries, organic produce, and everyday essentials at Stackly." />
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="shop.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+    <div class="announce-bar">
+        <span><i class="fa-solid fa-bolt"></i> Free delivery on your first 3 orders &nbsp;·&nbsp; Use code
+            <strong>STACK30</strong> for 30% off &nbsp;·&nbsp; <i class="fa-solid fa-clock"></i> Delivering in as fast
+            as <strong>10 mins</strong></span>
+    </div>
+
+    <header id="header">
+        <div class="head-cls">
+            <a href="index.html">
+                <img src="./assets/Stackly-logo-green.webp" alt="Logo" class="logo">
+            </a>
+            <div class="menu-overlay" id="menuOverlay"></div>
+            <nav class="menu-items" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="offers.html">Offers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <div class="close-btn material-icons" id="closeMenu">close</div>
+                <div class="head-btn mob-view">
+                    <a href="login.html" class="nav-icon-btn"><i class="fa-regular fa-user"></i> Login</a>
+                    <a href="dashboard.html" class="cart-btn" id="cartNavBtn">
+                        <i class="material-icons">dashboard</i>
+                        <span class="cart-count" id="cartCount" style="display:none">0</span>
+                        Dashboard
+                    </a>
+                </div>
+            </nav>
+            <div class="head-btn">
+                <a href="login.html" class="nav-icon-btn"><i class="fa-regular fa-user"></i></a>
+                <a href="dashboard.html" class="cart-btn" id="cartNavBtn">
+                    <i class="material-icons">dashboard</i>
+                    <span class="cart-count" id="cartCount" style="display:none">0</span>
+                    Dashboard
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="hamburger-icon material-icons">menu</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="shop-hero">
+
+        <section class="contact-hero">
+            <div class="contact-hero-content">
+                <h1 class="contact-title">Fresh Groceries</h1>
+                <p class="contact-subtitle">Farm-fresh produce, premium dairy, and everyday essentials delivered to your
+                    door</p>
+                <div class="contact-breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Shop</span>
+                </div>
+            </div>
+            <div class="contact-hero-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <span class="filter-label">Sort by:</span>
+                    <select class="filter-select" id="sortSelect">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="newest">Newest First</option>
+                        <option value="best-selling">Best Selling</option>
+                    </select>
+                </div>
+
+                <div class="search-box">
+                    <i class="material-icons">search</i>
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                </div>
+
+                <div class="filter-group">
+                    <span class="filter-label">Category:</span>
+                    <select class="filter-select" id="categorySelect">
+                        <option value="all">All Categories</option>
+                        <option value="fruits">Fresh Fruits</option>
+                        <option value="vegetables">Fresh Vegetables</option>
+                        <option value="dairy">Dairy & Eggs</option>
+                        <option value="bakery">Bakery</option>
+                        <option value="beverages">Beverages</option>
+                        <option value="snacks">Snacks</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="search-results-count" id="searchResultsCount"></div>
+
+            <div class="category-pills" id="categoryPills">
+                <div class="category-pill active" data-category="all">All</div>
+                <div class="category-pill" data-category="fruits">Fresh Fruits</div>
+                <div class="category-pill" data-category="vegetables">Fresh Vegetables</div>
+                <div class="category-pill" data-category="dairy">Dairy & Eggs</div>
+                <div class="category-pill" data-category="bakery">Bakery</div>
+                <div class="category-pill" data-category="beverages">Beverages</div>
+                <div class="category-pill" data-category="snacks">Snacks</div>
+                <div class="category-pill" data-category="organic">Organic</div>
+            </div>
+
+            <div class="active-filters" id="activeFilters" style="display: none;">
+                <span class="filter-label">Active Filters:</span>
+                <div class="filter-tags" id="filterTags"></div>
+                <button class="clear-filters" id="clearFilters">Clear All</button>
+            </div>
+        </section>
+
+        <section class="products-section">
+            <div class="products-grid" id="productsGrid">
+            </div>
+
+            <div class="no-products" id="noProducts" style="display: none;">
+                <i class="fa-solid fa-search"></i>
+                <h3>No products found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+
+            <div class="pagination" id="pagination">
+                <button onclick="window.location.href='404page.html'" class="page-btn prev">Prev</button>
+                <button onclick="window.location.href='404page.html'" class="page-btn active">1</button>
+                <button onclick="window.location.href='404page.html'" class="page-btn">2</button>
+                <!-- <button class="page-btn">3</button>
+            <button class="page-btn">4</button> -->
+                <button onclick="window.location.href='404page.html'" class="page-btn next">Next</button>
+            </div>
+        </section>
+
+        <section class="brands-section">
+            <div class="section-header">
+                <h2 class="section-title">Featured Brands</h2>
+                <p class="section-desc">Shop from your favorite trusted brands</p>
+            </div>
+            <div class="brands-grid">
+                <div class="brand-card"><span>Organic</span></div>
+                <div class="brand-card"><span>FarmFresh</span></div>
+                <div class="brand-card"><span>DairyBest</span></div>
+                <div class="brand-card"><span>Bakery</span></div>
+                <div class="brand-card"><span>Naturals</span></div>
+                <div class="brand-card"><span>GreenLife</span></div>
+            </div>
+        </section>
+        <section class="newsletter-section">
+            <h2>Subscribe & Save 20%</h2>
+            <p>Get exclusive deals, fresh updates, and 20% off your first subscription order!</p>
+            <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </section>
+
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <img src="./assets/Stackly-logo-green.webp" alt="logo" class="logo">
+                    <p class="footer-desc">Your neighborhood organic grocery store, delivering fresh farm produce
+                        straight
+                        to your door.</p>
+                    <div class="social-links">
+                        <a href="404page.html" class="social-icon" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="404page.html" class="social-icon" aria-label="Twitter">
+                            <i class="fab fa-x-twitter"></i> </a>
+                        <a href="404page.html" class="social-icon" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <u  l class="footer-links">
+                        <li><a href="index.html">Home </a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="offers.html">Offers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </u>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="404page.html">Fresh Produce</a></li>
+                        <li><a href="404page.html">Dairy & Eggs</a></li>
+                        <li><a href="404page.html">Bakery</a></li>
+                        <li><a href="404page.html">Organic Meats</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col contact-col">
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <ul class="footer-info">
+                        <li><span class="material-icons">location_on</span> Stackly Phase1, Tamil Nadu</li>
+                        <li><span class="material-icons">call</span> +91 9876543210</li>
+                        <li><span class="material-icons">mail</span> support@thestackly.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 All rights reserved.</p>
+                <div class="payment-methods">
+                    <span class="material-icons">credit_card</span>
+                    <span class="material-icons">payments</span>
+                    <span class="material-icons">account_balance_wallet</span>
+                </div>
+            </div>
+        </footer>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+        <script src="script.js"></script>
+        <script>
+            const products = [
+                { id: 1, name: "Organic Red Apples", category: "fruits", weight: "1 kg", price: 4.99, originalPrice: 6.99, badge: "fresh", image: "./assets/shop1.webp" },
+                { id: 2, name: "Ripe Avocados", category: "fruits", weight: "3 pcs", price: 5.99, originalPrice: 8.99, badge: "sale", image: "./assets/shop2.webp" },
+                { id: 3, name: "Organic Broccoli", category: "vegetables", weight: "500g", price: 3.49, originalPrice: null, badge: "organic", image: "./assets/shop3.webp" },
+                { id: 4, name: "Organic Blueberries", category: "fruits", weight: "250g", price: 6.99, originalPrice: null, badge: null, image: "./assets/shop4.webp" },
+                { id: 5, name: "Free Range Eggs", category: "dairy", weight: "12 pack", price: 5.49, originalPrice: null, badge: "fresh", image: "./assets/shop5.webp" },
+                { id: 6, name: "Almond Milk Unsweetened", category: "dairy", weight: "1 Liter", price: 4.29, originalPrice: 5.99, badge: "sale", image: "./assets/shop6.webp" },
+                { id: 7, name: "Organic Carrots", category: "vegetables", weight: "1 kg", price: 2.99, originalPrice: null, badge: "organic", image: "./assets/shop7.webp" },
+                { id: 8, name: "Sweet Mangoes", category: "fruits", weight: "4 pcs", price: 7.99, originalPrice: null, badge: null, image: "./assets/shop8.webp" },
+                { id: 9, name: "Fresh Spinach", category: "vegetables", weight: "500g", price: 2.49, originalPrice: null, badge: "fresh", image: "./assets/shop9.webp" },
+                { id: 10, name: "Greek Yogurt", category: "dairy", weight: "500g", price: 4.99, originalPrice: null, badge: null, image: "./assets/shop10.webp" },
+                { id: 11, name: "Whole Wheat Bread", category: "bakery", weight: "400g", price: 3.99, originalPrice: 4.99, badge: "sale", image: "./assets/shop11.webp" },
+                { id: 12, name: "Fresh Orange Juice", category: "beverages", weight: "1 L", price: 5.99, originalPrice: null, badge: "fresh", image: "./assets/shop12.webp" },
+            ];
+
+            let currentFilters = {
+                search: "",
+                category: "all",
+                sort: "featured"
+            };
+
+            function renderProducts() {
+                const grid = document.getElementById('productsGrid');
+                const noProducts = document.getElementById('noProducts');
+                const resultsCount = document.getElementById('searchResultsCount');
+
+                let filtered = [...products];
+
+                if (currentFilters.search) {
+                    const search = currentFilters.search.toLowerCase();
+                    filtered = filtered.filter(p =>
+                        p.name.toLowerCase().includes(search) ||
+                        p.category.toLowerCase().includes(search)
+                    );
+                }
+
+                if (currentFilters.category !== "all") {
+                    filtered = filtered.filter(p => {
+                        if (currentFilters.category === "organic") {
+                            return p.badge === "organic";
+                        }
+                        return p.category === currentFilters.category;
+                    });
+                }
+                switch (currentFilters.sort) {
+                    case "price-low":
+                        filtered.sort((a, b) => a.price - b.price);
+                        break;
+                    case "price-high":
+                        filtered.sort((a, b) => b.price - a.price);
+                        break;
+                    case "newest":
+                        filtered.reverse();
+                        break;
+                    case "best-selling":
+                        filtered.sort(() => Math.random() - 0.5);
+                        break;
+                }
+
+                resultsCount.textContent = `Showing ${filtered.length} product${filtered.length !== 1 ? 's' : ''}`;
+                resultsCount.style.display = filtered.length > 0 ? 'block' : 'none';
+
+                if (filtered.length === 0) {
+                    grid.style.display = 'none';
+                    noProducts.style.display = 'block';
+                    return;
+                } else {
+                    grid.style.display = 'grid';
+                    noProducts.style.display = 'none';
+                }
+
+                grid.innerHTML = filtered.map(product => `
+                    <div class='shop-product-card'>
+                        <div class="product-image-wrap">
+                            <img src="${product.image}" alt="${product.name}">
+                            ${product.badge ? `<span class="product-badge badge-${product.badge}">${product.badge}</span>` : ''}
+                            <div class="product-actions">
+                                <button onclick="window.location.href='404page.html'" class="action-btn wishlist" onclick="toggleWishlist(this)"><i class="fa-regular fa-heart"></i></button>
+                                <button  onclick="window.location.href='404page.html'" class="action-btn"><i class="fa-regular fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-category">${getCategoryName(product.category)}</div>
+                            <h3 class="product-name">${product.name}</h3>
+                            <div class="product-weight">${product.weight}</div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="current-price">$${product.price.toFixed(2)}</span>
+                                    ${product.originalPrice ? `<span class="original-price">$${product.originalPrice.toFixed(2)}</span>` : ''}
+                                </div>
+                                <button class="add-to-cart" onclick="addToCart(this)">
+                                    <i class="fa-solid fa-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+            `).join('');
+
+
+
+                updateActiveFilters();
+            }
+
+            function getCategoryName(category) {
+                const names = {
+                    fruits: "Fresh Fruits",
+                    vegetables: "Fresh Vegetables",
+                    dairy: "Dairy & Eggs",
+                    bakery: "Bakery",
+                    beverages: "Beverages",
+                    snacks: "Snacks"
+                };
+                return names[category] || category;
+            }
+
+            function updateActiveFilters() {
+                const container = document.getElementById('activeFilters');
+                const tagsContainer = document.getElementById('filterTags');
+                const hasFilters = currentFilters.search || currentFilters.category !== "all";
+
+                if (!hasFilters) {
+                    container.style.display = 'none';
+                    return;
+                }
+
+                container.style.display = 'flex';
+                let tags = '';
+
+                if (currentFilters.search) {
+                    tags += `<span class="filter-tag">Search: "${currentFilters.search}" <span class="remove-tag" onclick="removeFilter('search')">&times;</span></span>`;
+                }
+                if (currentFilters.category !== "all") {
+                    const catName = currentFilters.category === "organic" ? "Organic" : getCategoryName(currentFilters.category);
+                    tags += `<span class="filter-tag">${catName} <span class="remove-tag" onclick="removeFilter('category')">&times;</span></span>`;
+                }
+
+                tagsContainer.innerHTML = tags;
+            }
+
+            function removeFilter(type) {
+                if (type === 'search') {
+                    currentFilters.search = "";
+                    document.getElementById('searchInput').value = "";
+                } else if (type === 'category') {
+                    currentFilters.category = "all";
+                    document.getElementById('categorySelect').value = "all";
+                    document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+                    document.querySelector('.category-pill[data-category="all"]').classList.add('active');
+                }
+                renderProducts();
+            }
+
+            document.getElementById('clearFilters').addEventListener('click', function () {
+                currentFilters = { search: "", category: "all", sort: "featured" };
+                document.getElementById('searchInput').value = "";
+                document.getElementById('sortSelect').value = "featured";
+                document.getElementById('categorySelect').value = "all";
+                document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+                document.querySelector('.category-pill[data-category="all"]').classList.add('active');
+                renderProducts();
+            });
+
+            document.getElementById('searchInput').addEventListener('input', function (e) {
+                currentFilters.search = e.target.value;
+                renderProducts();
+            });
+
+            document.getElementById('sortSelect').addEventListener('change', function (e) {
+                currentFilters.sort = e.target.value;
+                renderProducts();
+            });
+
+            document.getElementById('categorySelect').addEventListener('change', function (e) {
+                currentFilters.category = e.target.value;
+                document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+                document.querySelector(`.category-pill[data-category="${e.target.value}"]`)?.classList.add('active');
+                renderProducts();
+            });
+
+            document.querySelectorAll('.category-pill').forEach(pill => {
+                pill.addEventListener('click', function () {
+                    const category = this.dataset.category;
+                    currentFilters.category = category;
+                    document.getElementById('categorySelect').value = category === 'all' ? 'all' : category;
+                    document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                    renderProducts();
+
+
+                });
+            });
+
+            function addToCart(btn) {
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Added!';
+                btn.style.background = 'var(--green-dark)';
+                window.location.href = '404page.html';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.style.background = '';
+                }, 1500);
+            }
+
+            function toggleWishlist(btn) {
+                const icon = btn.querySelector('i');
+                if (icon.classList.contains('fa-regular')) {
+                    icon.classList.remove('fa-regular');
+                    icon.classList.add('fa-solid');
+                } else {
+                    icon.classList.remove('fa-solid');
+                    icon.classList.add('fa-regular');
+                }
+            }
+
+            function handleNewsletter(e) {
+                e.preventDefault();
+                const input = e.target.querySelector('input');
+                window.location.href = '404page.html';
+                input.value = '';
+            }
+
+            document.querySelectorAll('.page-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    if (this.classList.contains('prev') || this.classList.contains('next')) return;
+                    document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const lenis = new Lenis({
+                    duration: 1.2,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                });
+
+                gsap.registerPlugin(ScrollTrigger);
+                lenis.on('scroll', ScrollTrigger.update);
+
+                gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+                gsap.ticker.lagSmoothing(0);
+
+                gsap.to('.gsap-float-1', { y: -20, rotation: 3, duration: 3, repeat: -1, yoyo: true, ease: "sine.inOut" });
+                gsap.to('.gsap-float-2', { y: -25, rotation: -2, duration: 4, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 0.5 });
+                gsap.to('.gsap-float-3', { y: -18, rotation: 2, duration: 3.5, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 1 });
+
+                gsap.fromTo('.shop-hero h1', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" });
+
+                renderProducts();
+
+                initMobileMenu();
+            });
+        </script>
+</body>
+
+</html>
