@@ -338,6 +338,10 @@
         flex-wrap: wrap;
         justify-content: flex-end;
     }
+
+    .card-offer {
+        right: 0;
+    }
 }
 
 .store-features {
@@ -435,6 +439,13 @@
     color: var(--green-dark);
     font-weight: 600;
     padding: 20px;
+}
+
+@media (max-width:478px) {
+    .categories-card img {
+        width: 290px;
+    }
+
 }
 
 .highlights-grid {
