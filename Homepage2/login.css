@@ -1,0 +1,280 @@
+/* --- AUTH PAGE CONTAINER --- */
+.auth-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background-color: var(--bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 20px 60px rgba(28, 25, 23, 0.08);
+    /* Deeper shadow for focus */
+}
+
+.auth-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.auth-title {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+/* --- TOGGLE SWITCH --- */
+.auth-toggle {
+    display: flex;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 6px;
+    margin: 30px 0;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 12px;
+    background: transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.toggle-btn.active {
+    background: var(--white);
+    color: var(--text);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* --- FORM ELEMENTS --- */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.auth-form.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.forgot-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* Input with Icon Styling */
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon .material-icons {
+    position: absolute;
+    left: 16px;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    pointer-events: none;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    /* Extra left padding for the icon */
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--white);
+    font-size: 1rem;
+    color: var(--text);
+    transition: var(--transition);
+    outline: none;
+}
+
+.input-with-icon input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px var(--green-light);
+}
+
+/* Password Toggle Eye */
+.toggle-password {
+    position: absolute;
+    right: 48px;
+    top: 16px;
+    background: none;
+    padding: 0;
+    color: var(--text-muted);
+    cursor: pointer;
+    pointer-events: auto;
+    display: none;
+}
+
+.toggle-password:hover {
+    color: var(--green-dark);
+}
+
+.full-width-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 16px;
+    font-size: 1.05rem;
+}
+
+/* --- SOCIAL LOGIN --- */
+.auth-separator {
+    text-align: center;
+    margin: 30px 0 20px;
+    position: relative;
+}
+
+.auth-separator::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border);
+    z-index: 1;
+}
+
+.auth-separator span {
+    background: var(--bg-card);
+    padding: 0 16px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 2;
+}
+
+.social-login-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.social-btn {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background: var(--white);
+    border-color: var(--border-strong);
+    color: var(--text);
+}
+
+.social-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+@media (max-width: 600px) {
+    .auth-container {
+        padding: 30px 20px;
+    }
+}
+
+
+/* --- FORM VALIDATION STATES --- */
+
+/* Error Text */
+.error-message {
+    color: #ef4444;
+    /* Clean red */
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 6px;
+    display: none;
+    /* Hidden by default */
+    animation: fadeIn 0.3s ease;
+}
+
+/* When the parent group has the 'error' class */
+.form-group.error .error-message {
+    display: block;
+}
+
+/* Make the input border red on error */
+.form-group.error input,
+.form-group.error select,
+.form-group.error textarea {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+    /* Very faint red background */
+}
+
+/* Shake animation for errors to draw attention */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    75% {
+        transform: translateX(4px);
+    }
+}
+
+.form-group.error {
+    animation: shake 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- SUCCESS MESSAGE --- */
+.form-success-message {
+    background: var(--green-light);
+    border: 1px solid var(--green);
+    color: var(--green-dark);
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+.form-success-message .material-icons {
+    font-size: 1.5rem;
+}

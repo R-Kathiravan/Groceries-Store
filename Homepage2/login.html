@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Orgonic Store</title>
+    <meta name="Login to your Stackly organic grocery account" />
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="login-page-body">
+    <section class="auth-section">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+
+        <div class="auth-container card">
+
+            <div class="auth-header text-center">
+                <a href="index.html" class="auth-logo text-primary">
+                    <img src="./assets/stackly-logo.webp" alt="logo" class="logo">
+                </a>
+                <h2 class="auth-title" id="authTitle">Welcome Back</h2>
+                <p class="text-muted" id="authSubtitle">Sign in to manage your organic orders.</p>
+
+                <div class="auth-toggle" id="authToggleContainer">
+                    <button class="toggle-btn active" id="showLoginBtn">Sign In</button>
+                    <button class="toggle-btn" id="showSignupBtn">Create Account</button>
+                </div>
+            </div>
+
+            <form class="auth-form" id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <div class="input-with-icon">
+                        <span class="material-icons">mail_outline</span>
+                        <input type="email" id="loginEmail" placeholder="you@example.com">
+                    </div>
+                    <span class="error-message" id="loginEmailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label for="loginPassword">Password</label>
+                        <a href="#" class="forgot-link text-primary" id="forgotPasswordLink">Forgot?</a>
+                    </div>
+                    <div class="input-with-icon">
+                        <span class="material-icons">lock_outline</span>
+                        <input type="password" id="loginPassword" placeholder="••••••••">
+                        <button type="button" class="toggle-password" data-target="loginPassword">
+                            <span class="material-icons">visibility_off</span>
+                        </button>
+                    </div>
+                    <span class="error-message" id="loginPasswordError"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width-btn" id="loginSubmitBtn">
+                    Sign In
+                </button>
+            </form>
+
+            <form class="auth-form hidden" id="signupForm" novalidate>
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <div class="input-with-icon">
+                        <span class="material-icons">person_outline</span>
+                        <input type="text" id="signupName" placeholder="John Doe">
+                    </div>
+                    <span class="error-message" id="signupNameError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <div class="input-with-icon">
+                        <span class="material-icons">mail_outline</span>
+                        <input type="email" id="signupEmail" placeholder="you@example.com">
+                    </div>
+                    <span class="error-message" id="signupEmailError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <div class="input-with-icon">
+                        <span class="material-icons">lock_outline</span>
+                        <input type="password" id="signupPassword" placeholder="Min. 8 characters">
+                        <button type="button" class="toggle-password" data-target="signupPassword">
+                            <span class="material-icons">visibility_off</span>
+                        </button>
+                    </div>
+                    <span class="error-message" id="signupPasswordError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirm">Confirm Password</label>
+                    <div class="input-with-icon">
+                        <span class="material-icons">lock_outline</span>
+                        <input type="password" id="signupConfirm" placeholder="Repeat password">
+                    </div>
+                    <span class="error-message" id="signupConfirmError"></span>
+                </div>
+                <button type="submit" class="btn btn-primary full-width-btn" id="signupSubmitBtn">
+                    Create Account
+                </button>
+            </form>
+
+            <form class="auth-form hidden" id="forgotForm" novalidate>
+                <div id="resetSuccessMsg" class="form-success-message"
+                    style="display: none; font-size: 0.9rem; padding: 12px;">
+                    <span class="material-icons" style="font-size: 1.2rem;">check_circle</span>
+                    <p>If an account exists, a reset link has been sent.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="forgotEmail">Email Address</label>
+                    <div class="input-with-icon">
+                        <span class="material-icons">mail_outline</span>
+                        <input type="email" id="forgotEmail" placeholder="Enter your account email">
+                    </div>
+                    <span class="error-message" id="forgotEmailError"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width-btn" id="forgotSubmitBtn">
+                    Send Reset Link
+                </button>
+
+                <div class="text-center" style="margin-top: 20px;">
+                    <a href="#" class="text-primary" id="backToLoginLink"
+                        style="font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+                        <span class="material-icons" style="font-size: 1.1rem;">arrow_back</span> Back to Login
+                    </a>
+                </div>
+            </form>
+
+            <div id="socialLoginSection">
+                <div class="auth-separator">
+                    <span>Or continue with</span>
+                </div>
+
+                <div class="social-login-grid">
+                    <a href="404page.html" class="btn btn-secondary social-btn">
+                        <img src="./assets/google.webp" alt="Google">
+                        Google
+                    </a>
+                    <a href="404page.html" class="btn btn-secondary social-btn">
+                        <i class="fab fa-apple" style="font-size: 1.2rem; color: var(--text);"></i>
+                        Apple
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const loginBtn = document.getElementById('showLoginBtn');
+            const signupBtn = document.getElementById('showSignupBtn');
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const authTitle = document.getElementById('authTitle');
+            const authSubtitle = document.getElementById('authSubtitle');
+
+            loginBtn.addEventListener('click', () => {
+                loginBtn.classList.add('active');
+                signupBtn.classList.remove('active');
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                authTitle.textContent = 'Welcome Back';
+                authSubtitle.textContent = 'Sign in to manage your organic orders.';
+            });
+
+            signupBtn.addEventListener('click', () => {
+                signupBtn.classList.add('active');
+                loginBtn.classList.remove('active');
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                authTitle.textContent = 'Join Stackly';
+                authSubtitle.textContent = 'Start eating fresh, organic, and local today.';
+            });
+
+            const togglePasswordBtns = document.querySelectorAll('.toggle-password');
+            togglePasswordBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const targetId = this.getAttribute('data-target');
+                    const input = document.getElementById(targetId);
+                    const icon = this.querySelector('.material-icons');
+
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.textContent = 'visibility';
+                    } else {
+                        input.type = 'password';
+                        icon.textContent = 'visibility_off';
+                    }
+                });
+            });
+
+            const showError = (inputId, message) => {
+                const inputElement = document.getElementById(inputId);
+                const errorElement = document.getElementById(inputId + 'Error');
+                inputElement.closest('.form-group').classList.add('error');
+                errorElement.textContent = message;
+            };
+
+            const resetErrors = (formId) => {
+                const form = document.getElementById(formId);
+                const formGroups = form.querySelectorAll('.form-group');
+                formGroups.forEach(group => group.classList.remove('error'));
+            };
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                resetErrors('loginForm');
+                let isValid = true;
+
+                const email = document.getElementById('loginEmail').value.trim();
+                const password = document.getElementById('loginPassword').value;
+
+                if (email === '') {
+                    showError('loginEmail', 'Email is required');
+                    isValid = false;
+                } else if (!emailRegex.test(email)) {
+                    showError('loginEmail', 'Enter a valid email');
+                    isValid = false;
+                }
+
+                if (password === '') {
+                    showError('loginPassword', 'Password is required');
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    const btn = document.getElementById('loginSubmitBtn');
+                    btn.innerHTML = '<span class="material-icons">autorenew</span> Signing In...';
+                    btn.style.opacity = '0.7';
+                    setTimeout(() => window.location.href = '404page.html', 1500);
+                }
+            });
+
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                resetErrors('signupForm');
+                let isValid = true;
+
+                const name = document.getElementById('signupName').value.trim();
+                const email = document.getElementById('signupEmail').value.trim();
+                const password = document.getElementById('signupPassword').value;
+                const confirm = document.getElementById('signupConfirm').value;
+
+                if (name === '') {
+                    showError('signupName', 'Full name is required');
+                    isValid = false;
+                }
+
+                if (email === '') {
+                    showError('signupEmail', 'Email is required');
+                    isValid = false;
+                } else if (!emailRegex.test(email)) {
+                    showError('signupEmail', 'Enter a valid email');
+                    isValid = false;
+                }
+
+                if (password.length < 8) {
+                    showError('signupPassword', 'Password must be at least 8 characters');
+                    isValid = false;
+                }
+
+                if (confirm !== password || confirm === '') {
+                    showError('signupConfirm', 'Passwords do not match');
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    const btn = document.getElementById('signupSubmitBtn');
+                    btn.innerHTML = '<span class="material-icons">autorenew</span> Creating Account...';
+                    btn.style.opacity = '0.7';
+                    setTimeout(() => window.location.href = '404page.html', 1500);
+                }
+            });
+            const forgotLink = document.getElementById('forgotPasswordLink');
+            const backToLoginLink = document.getElementById('backToLoginLink');
+            const forgotForm = document.getElementById('forgotForm');
+            const authToggleContainer = document.getElementById('authToggleContainer');
+            const socialLoginSection = document.getElementById('socialLoginSection');
+
+            forgotLink.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                loginForm.classList.add('hidden');
+                authToggleContainer.style.display = 'none';
+                socialLoginSection.style.display = 'none';
+
+                forgotForm.classList.remove('hidden');
+                authTitle.textContent = 'Reset Password';
+                authSubtitle.textContent = 'Enter your email to receive recovery instructions.';
+            });
+
+            backToLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                forgotForm.classList.add('hidden');
+                document.getElementById('resetSuccessMsg').style.display = 'none';
+
+                loginForm.classList.remove('hidden');
+                authToggleContainer.style.display = 'flex';
+                socialLoginSection.style.display = 'block';
+
+                authTitle.textContent = 'Welcome Back';
+                authSubtitle.textContent = 'Sign in to manage your organic orders.';
+                resetErrors('forgotForm');
+                document.getElementById('forgotForm').reset();
+            });
+
+            forgotForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                resetErrors('forgotForm');
+                let isValid = true;
+
+                const email = document.getElementById('forgotEmail').value.trim();
+
+                if (email === '') {
+                    showError('forgotEmail', 'Email is required to reset password');
+                    isValid = false;
+                } else if (!emailRegex.test(email)) {
+                    showError('forgotEmail', 'Enter a valid email address');
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    const btn = document.getElementById('forgotSubmitBtn');
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '<span class="material-icons">autorenew</span> Sending...';
+                    btn.style.opacity = '0.7';
+                    btn.disabled = true;
+
+                    setTimeout(() => {
+                        window.location.href = '404page.html';
+                    }, 1500);
+                }
+            });
+        });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Orgonic Store</title>
+    <meta name="description" content="Get in touch with Stackly. We'd love to hear from you!" />
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="contact.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <header id="header">
+        <div class="head-cls">
+            <a href="index.html">
+                <img src="./assets/stackly-logo.webp" alt="Stackly Logo" class="logo">
+            </a>
+            <div class="menu-overlay" id="menuOverlay"></div>
+            <nav class="menu-items" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="contact.html" class="active">Contact</a>
+                <div class="close-btn material-icons" id="closeMenu">close</div>
+                <div class="head-btn mob-view">
+                    <a href="login.html" class="nav-icon-btn"><span class="material-icons">group</span> Login</a>
+                </div>
+            </nav>
+            <div class="head-btns">
+                <a href="login.html" class="btn btn-secondary"><span class="material-icons">group</span> Login</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="hamburger-icon material-icons">menu</span>
+            </div>
+        </div>
+    </header>
+    <section class="contact-hero">
+        <div class="hero-content-wrapper">
+            <div class="badge badge-accent">Get In Touch</div>
+            <h1 class="section-title">We'd Love to Hear From You</h1>
+            <p class="section-desc">Have questions about your order, our products, or just want to say hello? We're here
+                to help!</p>
+        </div>
+    </section>
+
+    <section class="contact-options-section">
+        <div class="container">
+            <div class="contact-options-grid">
+                <div class="contact-option-card">
+                    <div class="option-icon">
+                        <span class="material-icons">phone</span>
+                    </div>
+                    <h3>Call Us</h3>
+                    <p>Mon - Sat: 8AM - 8PM</p>
+                    <a href="tel:+919876543210" class="option-link">+91 98765 43210</a>
+                </div>
+
+                <div class="contact-option-card">
+                    <div class="option-icon">
+                        <span class="material-icons">email</span>
+                    </div>
+                    <h3>Email Us</h3>
+                    <p>We'll reply within 24 hours</p>
+                    <a href="mailto:support@thestackly.com" class="option-link">support@thestackly.com</a>
+                </div>
+
+                <div class="contact-option-card">
+                    <div class="option-icon">
+                        <span class="material-icons">chat</span>
+                    </div>
+                    <h3>Live Chat</h3>
+                    <p>Available 24/7</p>
+                    <a href="404page.html" class="option-link">Start Chat</a>
+                </div>
+
+                <div class="contact-option-card">
+                    <div class="option-icon">
+                        <span class="material-icons">location_on</span>
+                    </div>
+                    <h3>Visit Us</h3>
+                    <p>Mon - Sat: 9AM - 7PM</p>
+                    <a href="404page.html" class="option-link">View Location</a>
+                </div>
+            </div>
+    </section>
+    <section class="section contact-form-section reveal-on-scroll">
+        <div class="contact-wrapper">
+
+            <div class="contact-form-container card">
+                <div class="section-header">
+                    <div class="badge badge-primary">Send a Message</div>
+                    <h2 class="section-title">Get in Touch</h2>
+                    <p class="section-desc text-muted">Fill out the form below and our team will get back to you within
+                        24 hours.</p>
+                </div>
+
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div id="formSuccess" class="form-success-message" style="display: none;">
+                        <span class="material-icons">check_circle</span>
+                        <p>Thank you! Your message has been sent successfully.</p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="John">
+                            <span class="error-message" id="firstNameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Doe">
+                            <span class="error-message" id="lastNameError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com">
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number (Optional)</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+                            <span class="error-message" id="phoneError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject">
+                            <option value="">Select a topic...</option>
+                            <option value="order">Order Related</option>
+                            <option value="product">Product Inquiry</option>
+                            <option value="delivery">Delivery Issue</option>
+                            <option value="partnership">Farm Partnership</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <span class="error-message" id="subjectError"></span>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5"
+                            placeholder="How can we help you today?"></textarea>
+                        <span class="error-message" id="messageError"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
+                        <span class="material-icons">send</span> Send Message
+                    </button>
+                </form>
+            </div>
+
+            <div class="contact-info-container">
+
+                <div class="hq-card card">
+                    <div class="hq-header">
+                        <div class="hq-icon"><span class="material-icons">storefront</span></div>
+                        <div>
+                            <h3>Stackly Organic HQ</h3>
+                            <p class="text-muted">Main Distribution Center</p>
+                        </div>
+                    </div>
+
+                    <div class="hq-details">
+                        <div class="hq-detail-item">
+                            <span class="material-icons">location_on</span>
+                            <div>
+                                <strong>Address</strong>
+                                <p>Phase 1, Organic Tech Park<br>Tamil Nadu, India</p>
+                            </div>
+                        </div>
+                        <div class="hq-detail-item">
+                            <span class="material-icons">call</span>
+                            <div>
+                                <strong>Phone</strong>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="hq-detail-item">
+                            <span class="material-icons">mail</span>
+                            <div>
+                                <strong>Email</strong>
+                                <p>support@thestackly.com</p>
+                            </div>
+                        </div>
+                        <div class="hq-detail-item">
+                            <span class="material-icons">schedule</span>
+                            <div>
+                                <strong>Farm Hours</strong>
+                                <p>Mon - Sat: 8AM - 8PM<br>Sunday: 10AM - 6PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-contact-grid">
+                    <a href="tel:+919876543210" class="quick-contact-card">
+                        <div class="qc-icon"><span class="material-icons">phone</span></div>
+                        <div class="qc-content">
+                            <h4>Call Us</h4>
+                            <p>Direct Line</p>
+                        </div>
+                    </a>
+                    <a href="404page.html" class="quick-contact-card whatsapp">
+                        <div class="qc-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="qc-content">
+                            <h4>WhatsApp</h4>
+                            <p>Chat Now</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="map-card-new card">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3907.1616098770783!2d78.17140487459903!3d11.68295658852636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3babefef7fd970bb%3A0xe11aef1a71994f9!2sStackly!5e0!3m2!1sen!2sin!4v1771822523831!5m2!1sen!2sin"
+                        style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+                    <div class="map-overlay">
+                        <a href="404page.html" class="btn btn-dark btn-sm">
+                            <span class="material-icons">map</span> Get Directions
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="badge badge-accent">FAQ</div>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-desc">Quick answers to common questions</p>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3 class="faq-question">
+                        <span class="material-icons">help_outline</span>
+                        What are your delivery hours?
+                    </h3>
+                    <p class="faq-answer">We deliver from 8 AM to 10 PM every day. You can choose your preferred
+                        delivery slot during checkout.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">
+                        <span class="material-icons">help_outline</span>
+                        How do I track my order?
+                    </h3>
+                    <p class="faq-answer">Once your order is placed, you'll receive a confirmation SMS with tracking
+                        details. You can also track your order in real-time through our app.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">
+                        <span class="material-icons">help_outline</span>
+                        What is your return policy?
+                    </h3>
+                    <p class="faq-answer">We offer a 100% satisfaction guarantee. If you're not happy with any product,
+                        contact us within 24 hours for a full refund or replacement.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">
+                        <span class="material-icons">help_outline</span>
+                        Do you deliver nationwide?
+                    </h3>
+                    <p class="faq-answer">Currently, we deliver within Tamil Nadu and select cities. We're rapidly
+                        expanding to serve more locations soon!</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">
+                        <span class="material-icons">help_outline</span>
+                        How can I become a supplier?
+                    </h3>
+                    <p class="faq-answer">We're always looking for local organic farmers! Please email us at
+                        partners@thestackly.com with details about your farm.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">
+                        <span class="material-icons">help_outline</span>
+                        Is there a minimum order value?
+                    </h3>
+                    <p class="faq-answer">Yes, the minimum order for free delivery is ₹499. Orders below this amount
+                        have a delivery fee of ₹49.</p>
+                </div>
+            </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand-col">
+                <img src="./assets/stackly-logo.webp" alt="stackly-logo" class="logo">
+                <p class="footer-desc">
+                    Your neighborhood organic grocery store, connecting you directly to local farms for the freshest,
+                    zero-pesticide produce.
+                </p>
+                <div class="social-links">
+                    <a href="404page.html" class="social-icon" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="404page.html" class="social-icon" aria-label="Twitter">
+                        <i class="fab fa-x-twitter"></i> </a>
+                    <a href="404page.html" class="social-icon" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="404page.html">100% Organic Produce</a></li>
+                    <li><a href="404page.html">Pasture-Raised Dairy</a></li>
+                    <li><a href="404page.html">Artisan Bakery</a></li>
+                    <li><a href="404page.html">Pantry Staples</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact-col">
+                <h4 class="footer-heading">Visit Us</h4>
+                <ul class="footer-contact-info">
+                    <li><span class="material-icons">location_on</span> Stackly Phase1,Salem, Tamil Nadu</li>
+                    <li><span class="material-icons">call</span> +91 9876543210</li>
+                    <li><span class="material-icons">mail</span> info@thestackly.com</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="copyright">&copy; 2026. All rights reserved.</p>
+            <div class="payment-methods">
+                <span class="material-icons" title="Secure Payment">verified_user</span>
+                <span class="material-icons" title="Credit Card">credit_card</span>
+                <span class="material-icons" title="Wallet">account_balance_wallet</span>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="./script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contactForm = document.getElementById('contactForm');
+            const successMessage = document.getElementById('formSuccess');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    let isValid = true;
+                    const formGroups = document.querySelectorAll('.form-group');
+                    formGroups.forEach(group => group.classList.remove('error'));
+                    successMessage.style.display = 'none';
+                    const showError = (inputId, message) => {
+                        const inputElement = document.getElementById(inputId);
+                        const errorElement = document.getElementById(inputId + 'Error');
+                        inputElement.parentElement.classList.add('error');
+                        errorElement.textContent = message;
+                        isValid = false;
+                    };
+
+                    const firstName = document.getElementById('firstName').value.trim();
+                    if (firstName === '') {
+                        showError('firstName', 'First name is required');
+                    }
+
+                    const lastName = document.getElementById('lastName').value.trim();
+                    if (lastName === '') {
+                        showError('lastName', 'Last name is required');
+                    }
+
+                    const email = document.getElementById('email').value.trim();
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (email === '') {
+                        showError('email', 'Email is required');
+                    } else if (!emailRegex.test(email)) {
+                        showError('email', 'Please enter a valid email address');
+                    }
+                    const phone = document.getElementById('phone').value.trim();
+                    const phoneRegex = /^\+?[\d\s-]{10,15}$/;
+                    if (phone !== '' && !phoneRegex.test(phone)) {
+                        showError('phone', 'Please enter a valid phone number');
+                    }
+                    const subject = document.getElementById('subject').value;
+                    if (subject === '') {
+                        showError('subject', 'Please select a subject');
+                    }
+                    const message = document.getElementById('message').value.trim();
+                    if (message === '') {
+                        showError('message', 'Message is required');
+                    } else if (message.length < 10) {
+                        showError('message', 'Message must be at least 10 characters long');
+                    }
+
+                    if (isValid) {
+                        const originalBtnText = submitBtn.innerHTML;
+                        submitBtn.innerHTML = '<span class="material-icons">autorenew</span> Sending...';
+                        submitBtn.style.opacity = '0.7';
+                        submitBtn.disabled = true;
+
+                        setTimeout(() => {
+                            window.location.href = '404page.html';
+
+                        }, 1500);
+                    }
+                });
+            }
+        });
+
+        // document.addEventListener('DOMContentLoaded', () => {
+        //     gsap.registerPlugin(ScrollTrigger);
+        //     gsap.from('.contact-hero .badge', { y: -30, opacity: 0, duration: 0.8, ease: 'power3.out' });
+        //     gsap.from('.contact-hero .section-title', { y: 50, opacity: 0, duration: 0.8, delay: 0.2, ease: 'power3.out' });
+        //     gsap.from('.contact-option-card', { scrollTrigger: { trigger: '.contact-options-section', start: 'top 80%' }, y: 50, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' });
+        //     gsap.from('.contact-form-container', { scrollTrigger: { trigger: '.contact-form-section', start: 'top 80%' }, x: -50, opacity: 0, duration: 0.8, ease: 'power3.out' });
+        //     gsap.from('.contact-info-container', { scrollTrigger: { trigger: '.contact-form-section', start: 'top 80%' }, x: 50, opacity: 0, duration: 0.8, delay: 0.2, ease: 'power3.out' });
+        //     gsap.from('.faq-item', { scrollTrigger: { trigger: '.faq-section', start: 'top 80%' }, y: 30, opacity: 0, duration: 0.5, stagger: 0.1, ease: 'power3.out' });
+        // });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Orgonic Store </title>
+    <meta name="description" content="Stackly delivers fresh groceries to your door in under 10 minutes." />
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+    <header id="header">
+        <div class="head-cls">
+            <a href="index.html">
+                <img src="./assets/stackly-logo.webp" alt="Stackly Logo" class="logo">
+            </a>
+            <div class="menu-overlay" id="menuOverlay"></div>
+            <nav class="menu-items" id="navMenu">
+                <div class="home-nav active">
+                    <a href="index.html" class="home-btn nav-link">Home</a>
+                    <span class="material-icons dropdown-icon" id="homeDropdownBtn">
+                        expand_more
+                    </span>
+                    <div class="home-select" id="homeDropdown">
+                        <a href="./Homepage2/index.html" class="nav-link">Home Page 2</a>
+                    </div>
+                </div> <a href="products.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <div class="close-btn material-icons" id="closeMenu">close</div>
+                <div class="head-btn mob-view">
+                    <a href="login.html" class="nav-icon-btn"><span class="material-icons">group</span> Login</a>
+                </div>
+            </nav>
+            <div class="head-btns">
+                <a href="login.html" class="btn btn-secondary"><span class="material-icons">group</span> Login</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="hamburger-icon material-icons">menu</span>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+
+        <div class="hero-left reveal-on-scroll">
+            <div class="badge">100% Certified Organic</div>
+
+            <h1 class="hero-title gsap-reveal-text">
+                <span class="line"><span>Nature's Finest,</span></span>
+                <span class="line"><span>Delivered <em>Fresh</em></span></span>
+                <span class="line"><span>to Your Door.</span></span>
+            </h1>
+
+            <p class="hero-desc">
+                Handpicked from local farms every morning. No pesticides, no shortcuts — just honest food the way it was
+                meant to be grown.
+            </p>
+
+            <div class="hero-actions">
+                <a href="404page.html" class="btn btn-primary">
+                    Shop the Harvest
+                    <span class="arrow material-icons">arrow_forward</span>
+                </a>
+                <a href="404page.html" class="btn btn-ghost">
+                    <span class="play-icon">▶</span>
+                    Our Story
+                </a>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-num">240+</div>
+                    <div class="stat-label">Organic Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">48h</div>
+                    <div class="stat-label">Farm to Doorstep</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">12k</div>
+                    <div class="stat-label">Happy Families</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-right">
+
+            <div class="blob blob-1"></div>
+
+            <div class="blob blob-2"></div>
+
+
+            <div class="image-changing-showcase" id="imageShowcase">
+                <img id="img1" class="showcase-img active" src="./assets/shop1.webp" alt="lettuce" />
+                <img id="img2" class="showcase-img active" src="./assets/shop2.webp" alt="tomato" />
+                <img id="img3" class="showcase-img active" src="./assets/shop3.webp" alt="carrot" />
+
+                <div class="product-card card-1 reveal-on-scroll">
+                    <div class="card-title">Today's Pick</div>
+                    <div class="card-value">Crisp Lettuce</div>
+                    <div class="card-sub">✓ Pesticide-free · Local Farm</div>
+                </div>
+
+                <div class="product-card card-2 reveal-on-scroll">
+                    <div class="card-title">Flash Deal</div>
+                    <div class="card-value">30% off Greens</div>
+                    <div class="card-sub">⏳ Ends in 4h 12m</div>
+                </div>
+            </div>
+
+    </section>
+
+    <div class="tagline-strip reveal-on-scroll container floater" style="margin-top: 50px;" data-speed="0.6">
+        <div class="tagline-track">
+            <span class="tagline-item">Farm to Table</span>
+            <span class="tagline-item">100% Organic Certified</span>
+            <span class="tagline-item">Free Delivery over ₹599</span>
+            <span class="tagline-item">Zero Pesticides</span>
+            <span class="tagline-item">Seasonal Freshness</span>
+            <span class="tagline-item">Support Local Farmers</span>
+            <span class="tagline-item">Farm to Table</span>
+            <span class="tagline-item">100% Organic Certified</span>
+            <span class="tagline-item">Free Delivery over ₹599</span>
+            <span class="tagline-item">Zero Pesticides</span>
+            <span class="tagline-item">Seasonal Freshness</span>
+            <span class="tagline-item">Support Local Farmers</span>
+        </div>
+    </div>
+    <section class="lifestyle-section">
+        <div class="container">
+
+            <div class="section-header text-center">
+                <div class="badge badge-accent">Curated For You</div>
+                <h2 class="section-title gsap-reveal-text">Shop by Lifestyle</h2>
+                <p class="section-desc text-muted">Discover fresh, farm-direct produce tailored to your dietary needs.
+                </p>
+            </div>
+
+            <div class="lifestyle-grid reveal-on-scroll">
+                <a href="404page.html" class="lifestyle-card organic-card floater">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <span class="material-icons card-icon">eco</span>
+                        <h3>100% Organic</h3>
+                        <p>Pesticide-free farm fresh</p>
+                    </div>
+                    <img src="./assets/jife1.webp" alt="Organic veggies" class="bg-img">
+                </a>
+
+                <a href="404page.html" class="lifestyle-card vegan-card">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <span class="material-icons card-icon">spa</span>
+                        <h3>Plant-Based</h3>
+                        <p>Dairy & meat alternatives</p>
+                    </div>
+                    <img src="./assets/life2.webp" alt="Vegan bowl" class="bg-img">
+                </a>
+
+                <a href="404page.html" class="lifestyle-card gluten-card floater">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <span class="material-icons card-icon">breakfast_dining</span>
+                        <h3>Gluten-Free</h3>
+                        <p>Safe & delicious pantry staples</p>
+                    </div>
+                    <img src="./assets/life3.webp" alt="Gluten free bread" class="bg-img">
+                </a>
+
+                <a href="404page.html" class="lifestyle-card keto-card">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <span class="material-icons card-icon">set_meal</span>
+                        <h3>Keto Friendly</h3>
+                        <p>Low-carb, high-protein picks</p>
+                    </div>
+                    <img src="./assets/life4.webp" alt="Keto salmon" class="bg-img">
+                </a>
+            </div>
+
+        </div>
+    </section>
+    <section class="section recipe-section">
+        <div class="section-header text-center reveal-on-scroll">
+            <div class="badge badge-accent">Recipe of the Week</div>
+            <h2 class="section-title">Farmhouse Avocado & Egg Toast</h2>
+            <p class="section-desc text-muted">A high-protein, organic start to your morning. Ready in 10 minutes.</p>
+        </div>
+
+        <div class="recipe-container reveal-on-scroll">
+            <div class="recipe-visuals">
+                <img src="./assets/shop2.webp" alt="Avocado Toast" class="recipe-main-img">
+
+                <div class="recipe-floating-info top-left">
+                    <span class="material-icons">timer</span> 10 Mins
+                </div>
+                <div class="recipe-floating-info bottom-right">
+                    <span class="material-icons">local_fire_department</span> 320 kcal
+                </div>
+            </div>
+
+            <div class="recipe-content floater">
+                <div class="recipe-tags">
+                    <span class="badge badge-primary">High Protein</span>
+                    <span class="badge badge-primary">Vegetarian</span>
+                    <span class="badge badge-primary">Organic</span>
+                </div>
+
+                <h3 class="ingredients-title">What you'll need:</h3>
+                <p class="text-muted" style="margin-bottom: 20px; font-size: 0.9rem;">
+                    Uncheck items you already have in your pantry.
+                </p>
+
+                <div class="ingredient-list" id="recipe-ingredients">
+
+                    <label class="ingredient-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" class="ing-checkbox" checked data-price="4.50">
+                            <span class="custom-checkbox"><span class="material-icons check-mark">check</span></span>
+                        </div>
+                        <img src="./assets/life3.webp" alt="Sourdough" class="ing-thumb ">
+                        <div class="ing-details">
+                            <span class="ing-name">Rustic Sourdough Loaf</span>
+                            <span class="ing-weight">1 Loaf</span>
+                        </div>
+                        <span class="ing-price">$4.50</span>
+                    </label>
+
+                    <label class="ingredient-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" class="ing-checkbox" checked data-price="3.00">
+                            <span class="custom-checkbox"><span class="material-icons check-mark">check</span></span>
+                        </div>
+                        <img src="./assets/shop2.webp" alt="Avocados" class="ing-thumb">
+                        <div class="ing-details">
+                            <span class="ing-name">Hass Avocados</span>
+                            <span class="ing-weight">2 pcs</span>
+                        </div>
+                        <span class="ing-price">$3.00</span>
+                    </label>
+
+                    <label class="ingredient-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" class="ing-checkbox" checked data-price="2.50">
+                            <span class="custom-checkbox"><span class="material-icons check-mark">check</span></span>
+                        </div>
+                        <img src="./assets/prod-egg.webp" alt="Eggs" class="ing-thumb">
+                        <div class="ing-details">
+                            <span class="ing-name">Pasture-Raised Eggs</span>
+                            <span class="ing-weight">6 Pack</span>
+                        </div>
+                        <span class="ing-price">$2.50</span>
+                    </label>
+
+                    <label class="ingredient-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" class="ing-checkbox" checked data-price="1.50">
+                            <span class="custom-checkbox"><span class="material-icons check-mark">check</span></span>
+                        </div>
+                        <img src="./assets/prod-tomato.webp" alt="Tomatoes" class="ing-thumb">
+                        <div class="ing-details">
+                            <span class="ing-name">Cherry Tomatoes</span>
+                            <span class="ing-weight">250g</span>
+                        </div>
+                        <span class="ing-price">$1.50</span>
+                    </label>
+
+                </div>
+
+                <div class="recipe-action-bar">
+                    <div class="price-block">
+                        <span class="price-label">Bundle Total</span>
+                        <span class="total-price" id="bundle-total">$11.50</span>
+                    </div>
+                    <button onclick="window.location.href='404page.html'" class="btn btn-primary" id="add-bundle-btn">
+                        <span class="material-icons">shopping_bag</span> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="staples-section reveal-on-scroll">
+        <div class="container">
+            <div class="section-header staple-header">
+                <div>
+                    <div class="badge badge-primary">Daily Essentials</div>
+                    <h2 class="section-title">Farm-Fresh Staples</h2>
+                </div>
+
+                <div class="slider-controls">
+                    <button class="nav-btn" id="staples-prev" aria-label="Previous">
+                        <span class="material-icons">chevron_left</span>
+                    </button>
+                    <button class="nav-btn" id="staples-next" aria-label="Next">
+                        <span class="material-icons">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="carousel-container">
+                <div class="carousel-track" id="staples-track">
+
+                    <div class="product-card carousel-card">
+                        <div class="card-badges">
+                            <span class="badge badge-accent">Local</span>
+                        </div>
+                        <img src="./assets/prod-milk.webp" alt="Organic Milk" class="product-img floater"
+                            data-speed="0.3">
+                        <div class="product-info">
+                            <h3 class="product-title">Raw Organic Milk</h3>
+                            <span class="product-weight">1 Gallon · Glass Jug</span>
+                            <div class="price-row">
+                                <span class="current-price">$6.50</span>
+                            </div>
+                            <button onclick="window.location.href='404page.html'" class="btn btn-secondary add-btn">
+                                <span class="material-icons">add_shopping_cart</span> Add
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card carousel-card">
+                        <div class="card-badges">
+                            <span class="badge badge-primary">Bestseller</span>
+                        </div>
+                        <img src="./assets/life3.webp" alt="Sourdough Bread" class="product-img floater"
+                            data-speed="0.3">
+                        <div class="product-info">
+                            <h3 class="product-title">Artisan Sourdough</h3>
+                            <span class="product-weight">Fresh Baked · 1 Loaf</span>
+                            <div class="price-row">
+                                <span class="current-price">$5.00</span>
+                            </div>
+                            <button onclick="window.location.href='404page.html'" class="btn btn-secondary add-btn">
+                                <span class="material-icons">add_shopping_cart</span> Add
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card carousel-card">
+                        <div class="card-badges"></div>
+                        <img src="./assets/prod-egg.webp" alt="Eggs" class="product-img floater" data-speed="0.3">
+                        <div class="product-info">
+                            <h3 class="product-title">Pasture-Raised Eggs</h3>
+                            <span class="product-weight">1 Dozen · Free Range</span>
+                            <div class="price-row">
+                                <span class="current-price">$4.50</span>
+                            </div>
+                            <button onclick="window.location.href='404page.html'" class="btn btn-secondary add-btn">
+                                <span class="material-icons">add_shopping_cart</span> Add
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card carousel-card">
+                        <div class="card-badges">
+                            <span class="badge badge-accent">Harvested Today</span>
+                        </div>
+                        <img src="./assets/features1.webp" alt="Honey" class="product-img floater" data-speed="0.3">
+                        <div class="product-info">
+                            <h3 class="product-title">Raw Wildflower Honey</h3>
+                            <span class="product-weight">16 oz · Unfiltered</span>
+                            <div class="price-row">
+                                <span class="current-price">$9.00</span>
+                            </div>
+                            <button onclick="window.location.href='404page.html'" class="btn btn-secondary add-btn">
+                                <span class="material-icons">add_shopping_cart</span> Add
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card carousel-card">
+                        <div class="card-badges"></div>
+                        <img src="./assets/prod-butter.webp" alt="Butter" class="product-img floater" data-speed="0.3">
+                        <div class="product-info">
+                            <h3 class="product-title">Grass-Fed Butter</h3>
+                            <span class="product-weight">8 oz · Salted</span>
+                            <div class="price-row">
+                                <span class="current-price">$4.00</span>
+                            </div>
+                            <button onclick="window.location.href='404page.html'" class="btn btn-secondary add-btn">
+                                <span class="material-icons">add_shopping_cart</span> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="features">
+        <div class="container">
+            <div class="features-container">
+                <div class="features-card">
+                    <img src="./assets/features1.webp" alt="Features" class="floater" data-speed="0.6">
+                    <div class="feautres-content">
+                        <div class="features-overlay-lg">
+                            <h2>Organic Honey</h2>
+                            <div class="features-footer">
+                                <p>100% Organic, Always Fresh, Guaranteed Quality Products</p>
+                                <a href="404page.html" class="btn btn-secondary">Browse Products</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="features-card">
+                    <img src="./assets/features2.webp" alt="Features" class="floater" data-speed="0.6">
+                    <div class="feautres-content">
+                        <div class="features-overlay-lg">
+                            <h2>Organic Honey</h2>
+                            <div class="features-footer">
+                                <p>100% Organic, Always Fresh, Guaranteed Quality Products</p>
+                                <a href="404page.html" class="btn btn-secondary">Browse Products</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="features-two-row">
+                    <div class="features-sm-card">
+                        <img src="./assets/prod-apple.webp" alt="Apple" class="floater" data-speed="0.4">
+                        <div class="features-overlay-sm">
+                            <a href="404page.html" class="btn btn-secondary">Organic Fruits <span
+                                    class="material-icons">arrow_forward</span></a>
+                        </div>
+                    </div>
+                    <div class="features-sm-card">
+                        <img src="./assets/features3.webp" alt="Apple" class="floater" data-speed="0.4">
+                        <div class="features-overlay-sm">
+                            <a href="404page.html" class="btn btn-secondary">Organic Fruits <span
+                                    class="material-icons">arrow_forward</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section farmers-section reveal-on-scroll">
+        <div class="section-header text-center">
+            <div class="badge badge-primary">Know Your Food</div>
+            <h2 class="section-title">Meet Our Local Partners</h2>
+            <p class="section-desc text-muted">We work directly with independent, sustainable farms within a 50-mile
+                radius to bring you the freshest harvest.</p>
+        </div>
+
+        <div class="farmers-grid">
+            <div class="farmer-card ">
+                <div class="farmer-img-wrapper floater">
+                    <img src="./assets/farm-group.webp" alt="Farmer in field" class="farmer-img">
+                    <div class="farmer-badge"><span class="material-icons">verified</span> 3rd Gen Farm</div>
+                </div>
+                <div class="farmer-info">
+                    <h3 class="farmer-name">The Greenfield Family</h3>
+                    <span class="farm-location"><span class="material-icons">location_on</span> Heritage Valley,
+                        NY</span>
+                    <p class="farmer-desc">Specializing in heirloom tomatoes and root vegetables. Zero pesticide use
+                        since 1982.</p>
+                </div>
+            </div>
+
+            <div class="farmer-card">
+                <div class="farmer-img-wrapper floater">
+                    <img src="./assets/farm2.webp" alt="Dairy Farmer" class="farmer-img">
+                    <div class="farmer-badge"><span class="material-icons">verified</span> Pasture Raised</div>
+                </div>
+                <div class="farmer-info">
+                    <h3 class="farmer-name">Oak Creek Dairy</h3>
+                    <span class="farm-location"><span class="material-icons">location_on</span> Maple County, NY</span>
+                    <p class="farmer-desc">Happy cows produce better milk. Our small herd grazes freely on organic
+                        clover pastures year-round.</p>
+                </div>
+            </div>
+
+            <div class="farmer-card ">
+                <div class="farmer-img-wrapper floater">
+                    <img src="./assets/farm3.webp" alt="Orchard Farmer" class="farmer-img">
+                    <div class="farmer-badge"><span class="material-icons">verified</span> 100% Organic</div>
+                </div>
+                <div class="farmer-info">
+                    <h3 class="farmer-name">Sunny Slope Orchards</h3>
+                    <span class="farm-location"><span class="material-icons">location_on</span> River Bend, NJ</span>
+                    <p class="farmer-desc">Hand-picking seasonal stone fruits and crisp apples. We let nature do the
+                        sweetening.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials reveal-on-scroll">
+        <div class="testimonials-spotlight-section">
+            <div class="section-header text-center">
+                <div class="badge badge-primary">Community Voice</div>
+                <h2 class="section-title">Loved by the Neighborhood</h2>
+            </div>
+
+            <div class="testimonial-focus-container">
+
+                <div class="testimonial-spotlight-featured">
+                    <div class="spotlight-content">
+                        <div class="stars spotlight-stars">
+                            <span class="material-icons">star</span><span class="material-icons">star</span><span
+                                class="material-icons">star</span><span class="material-icons">star</span><span
+                                class="material-icons">star</span>
+                        </div>
+                        <h3 class="spotlight-headline">" Literally taste the difference."</h3>
+                        <p class="spotlight-text">
+                            "I used to think 'organic' was just marketing until I tried the Greenfield Family's heirloom
+                            tomatoes from Stackly. You can literally taste the difference. They taste like the ones I
+                            picked
+                            as a kid in my grandfather’s garden. It makes me feel so much better about the food I'm
+                            feeding
+                            my family."
+                    </div>
+                    <div class="spotlight-reviewer">
+                        <img src="./assets/review1.webp" alt="Sarah Jenkins" class="reviewer-photo">
+                        <div class="reviewer-details">
+                            <h4>Sarah Jenkins</h4>
+                            <span>34, Mother of two, Weekly Buyer</span>
+                        </div>
+                    </div>
+                    <span class="material-icons big-quote-icon">format_quote</span>
+                </div>
+
+                <div class="testimonial-snippets-list">
+
+                    <div class="snippet-card">
+                        <div class="snippet-header">
+                            <span class="stars snippet-stars">
+                                <span class="material-icons">star</span><span class="material-icons">star</span><span
+                                    class="material-icons">star</span><span class="material-icons">star</span><span
+                                    class="material-icons">star</span>
+                            </span>
+                            <span class="reviewer-initials" style="background: var(--green);">SJ</span>
+                        </div>
+                        <p class="snippet-text">"Strawberries taste like childhood. The 10-minute delivery is just the
+                            cherry on top!"</p>
+                        <h4>Sarah Jenkins</h4>
+                        <span class="tag">Verified Buyer</span>
+                    </div>
+
+                    <div class="snippet-card">
+                        <div class="snippet-header">
+                            <span class="stars snippet-stars">
+                                <span class="material-icons">star</span><span class="material-icons">star</span><span
+                                    class="material-icons">star</span><span class="material-icons">star</span><span
+                                    class="material-icons">star</span>
+                            </span>
+                            <span class="reviewer-initials" style="background: var(--text-muted);">MR</span>
+                        </div>
+                        <p class="snippet-text">"I love seeing exactly which farm my eggs and milk come from. Full
+                            transparency."</p>
+                        <h4>Marcus Reed</h4>
+                        <span class="tag">Weekly Subscriber</span>
+                    </div>
+
+                    <div class="snippet-card">
+                        <div class="snippet-header">
+                            <span class="stars snippet-stars">
+                                <span class="material-icons">star</span><span class="material-icons">star</span><span
+                                    class="material-icons">star</span><span class="material-icons">star</span><span
+                                    class="material-icons">star</span>
+                            </span>
+                            <span class="reviewer-initials" style="background: var(--orange-dark);">EP</span>
+                        </div>
+                        <p class="snippet-text">"The recipe bundles are a lifesaver. Fresh, portioned, and ready in 15
+                            minutes."</p>
+                        <h4>Elena Patel</h4>
+                        <span class="tag">Verified Buyer</span>
+                    </div>
+
+                    <div class="snippet-card">
+                        <div class="snippet-header">
+                            <span class="stars snippet-stars">
+                                <span class="material-icons">star</span><span class="material-icons">star</span><span
+                                    class="material-icons">star</span><span class="material-icons">star</span><span
+                                    class="material-icons">star_half</span>
+                            </span>
+                            <span class="reviewer-initials" style="background: #2a2c2e;">LT</span>
+                        </div>
+                        <p class="snippet-text">"Amazing quality. The raw honey and grass-fed butter are now staples in
+                            our
+                            home."</p>
+                        <h4>Liam Thompson</h4>
+                        <span class="tag">Verified Buyer</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section app-promo-section reveal-on-scroll">
+        <div class="app-promo-container">
+            <div class="promo-content floater" data-speed="0.7">
+                <div class="badge badge-accent" style="margin-bottom: 16px;">Go Mobile</div>
+                <h2 class="promo-title">Fresh Groceries in Your Pocket.</h2>
+                <p class="promo-text">
+                    Download the Stackly app to track your local farm deliveries in real-time, save your favorite
+                    organic bundles, and get <strong>15% off your first app order.</strong>
+                </p>
+
+                <div class="app-buttons">
+                    <a href="404page.html" class="store-btn">
+                        <span class="material-icons">apple</span> App Store
+                    </a>
+                    <a href="404page.html" class="store-btn">
+                        <span class="material-icons">android</span> Google Play
+                    </a>
+                </div>
+            </div>
+
+            <div class="promo-visual">
+                <div class="qr-code-box">
+                    <img src="./assets/qr.webp" alt="Scan to download">
+                    <span>Scan to Download</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand-col">
+                <img src="./assets/stackly-logo.webp" alt="stackly-logo" class="logo">
+                <p class="footer-desc">
+                    Your neighborhood organic grocery store, connecting you directly to local farms for the freshest,
+                    zero-pesticide produce.
+                </p>
+                <div class="social-links">
+                    <a href="404page.html" class="social-icon" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="404page.html" class="social-icon" aria-label="Twitter">
+                        <i class="fab fa-x-twitter"></i> </a>
+                    <a href="404page.html" class="social-icon" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-col">
+                <h4 class="footer-heading">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="404page.html">100% Organic Produce</a></li>
+                    <li><a href="404page.html">Pasture-Raised Dairy</a></li>
+                    <li><a href="404page.html">Artisan Bakery</a></li>
+                    <li><a href="404page.html">Pantry Staples</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact-col">
+                <h4 class="footer-heading">Visit Us</h4>
+                <ul class="footer-contact-info">
+                    <li><span class="material-icons">location_on</span> Stackly Phase1,Salem, Tamil Nadu</li>
+                    <li><span class="material-icons">call</span> +91 9876543210</li>
+                    <li><span class="material-icons">mail</span> info@thestackly.com</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="copyright">&copy; 2026. All rights reserved.</p>
+            <div class="payment-methods">
+                <span class="material-icons" title="Secure Payment">verified_user</span>
+                <span class="material-icons" title="Credit Card">credit_card</span>
+                <span class="material-icons" title="Wallet">account_balance_wallet</span>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="./script.js"></script>
+    <script>
+        const imageSets = [
+            [
+                { src: "./assets/shop4.webp", name: 'Crisp Lettuce' },
+                { src: "./assets/shop5.webp", name: 'Cherry Tomatoes' },
+                { src: "./assets/shop6.webp", name: 'Organic Carrots' }
+            ],
+            [
+                { src: "./assets/shop7.webp", name: 'Fuji Apple' },
+                { src: "./assets/shop8.webp", name: 'Sweet Corn' },
+                { src: "./assets/shop9.webp", name: 'Hass Avocado' }
+            ],
+            [
+                { src: "./assets/shop10.webp", name: 'Navel Orange' },
+                { src: "./assets/shop11.webp", name: 'English Cucumber' },
+                { src: "./assets/shop12.webp", name: 'Baking Potatoes' }
+            ]
+        ];
+
+        let currentSetIdx = 0;
+        const showcaseImages = document.querySelectorAll('.showcase-img');
+        const cardTitleText = document.querySelector('.card-1 .card-value');
+
+        setInterval(() => {
+            showcaseImages.forEach(img => img.classList.add('fading'));
+            setTimeout(() => {
+                currentSetIdx = (currentSetIdx + 1) % imageSets.length;
+                const newSet = imageSets[currentSetIdx];
+                showcaseImages.forEach((img, i) => {
+                    img.src = newSet[i].src;
+                    img.alt = newSet[i].name;
+                });
+                const featuredItem = newSet[Math.floor(Math.random() * newSet.length)].name;
+                if (cardTitleText) cardTitleText.textContent = featuredItem;
+                showcaseImages.forEach(img => img.classList.remove('fading'));
+            }, 400);
+        }, 3500);
+
+        const showcase = document.getElementById('imageShowcase');
+        document.querySelector('.hero-right').addEventListener('mousemove', e => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
+            const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
+            if (showcase) showcase.style.transform = `translate(${x * 12}px, ${y * 12}px)`;
+        });
+
+        document.querySelector('.hero-right').addEventListener('mouseleave', () => {
+            if (showcase) showcase.style.transform = 'translate(0,0)';
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('.ing-checkbox');
+            const totalPriceDisplay = document.getElementById('bundle-total');
+            const addBundleBtn = document.getElementById('add-bundle-btn');
+
+            function calculateTotal() {
+                let total = 0;
+                let itemsSelected = 0;
+
+                checkboxes.forEach(box => {
+                    if (box.checked) {
+                        total += parseFloat(box.getAttribute('data-price'));
+                        itemsSelected++;
+                    }
+                });
+
+                totalPriceDisplay.textContent = `$${total.toFixed(2)}`;
+
+                if (itemsSelected === 0) {
+                    addBundleBtn.disabled = true;
+                    addBundleBtn.style.opacity = '0.5';
+                    addBundleBtn.innerHTML = `Select Items`;
+                } else {
+                    addBundleBtn.disabled = false;
+                    addBundleBtn.style.opacity = '1';
+                    addBundleBtn.innerHTML = `<span class="material-icons">shopping_bag</span> Add ${itemsSelected} Items`;
+                }
+            }
+
+            checkboxes.forEach(box => {
+                box.addEventListener('change', calculateTotal);
+            });
+
+            calculateTotal();
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const track = document.getElementById('staples-track');
+            const prevBtn = document.getElementById('staples-prev');
+            const nextBtn = document.getElementById('staples-next');
+
+            if (track && prevBtn && nextBtn) {
+                const scrollAmount = 304;
+
+                nextBtn.addEventListener('click', () => {
+                    track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                });
+
+                prevBtn.addEventListener('click', () => {
+                    track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                });
+            }
+        });
+        const homeDropdownBtn = document.getElementById("homeDropdownBtn");
+        const homeDropdown = document.getElementById("homeDropdown");
+        const icon = document.querySelector(".dropdown-icon");
+
+        homeDropdownBtn.addEventListener("click", () => {
+            homeDropdown.classList.toggle("show");
+            icon.classList.toggle("rotate");
+        });
+        document.addEventListener("click", (e) => {
+            if (!homeDropdown.contains(e.target) && !homeDropdownBtn.contains(e.target)) {
+                homeDropdown.classList.remove("show");
+                icon.classList.remove("rotate");
+            }
+        });
+    </script>
+</body>
+
+</html>

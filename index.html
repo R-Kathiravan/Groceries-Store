@@ -29,7 +29,15 @@
             </a>
             <div class="menu-overlay" id="menuOverlay"></div>
             <nav class="menu-items" id="navMenu">
-                <li><a href="index.html" class="active">Home</a></li>
+                <div class="home-nav active">
+                    <a href="index.html" class="home-btn nav-link">Home</a>
+                    <span class="material-icons dropdown-icon" id="homeDropdownBtn">
+                        expand_more
+                    </span>
+                    <div class="home-select" id="homeDropdown">
+                        <a href="./Homepage2/index.html" class="nav-link">Home Page 2</a>
+                    </div>
+                </div>
                 <li><a href="shop.html">Shop</a></li>
                 <li><a href="offers.html">Offers</a></li>
                 <li><a href="contact.html">Contact</a></li>
@@ -794,6 +802,21 @@
             pincodeMsg.innerHTML = `<i class="fa-solid fa-circle-info"></i> ${message}`;
             pincodeMsg.style.color = "";
         }
+
+        const homeDropdownBtn = document.getElementById("homeDropdownBtn");
+        const homeDropdown = document.getElementById("homeDropdown");
+        const icon = document.querySelector(".dropdown-icon");
+
+        homeDropdownBtn.addEventListener("click", () => {
+            homeDropdown.classList.toggle("show");
+            icon.classList.toggle("rotate");
+        });
+        document.addEventListener("click", (e) => {
+            if (!homeDropdown.contains(e.target) && !homeDropdownBtn.contains(e.target)) {
+                homeDropdown.classList.remove("show");
+                icon.classList.remove("rotate");
+            }
+        });
     </script>
 </body>
 
