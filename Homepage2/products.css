@@ -957,6 +957,7 @@ body.modal-open {
     opacity: 0;
     visibility: hidden;
     transition: var(--transition);
+    overflow-y: auto;
 }
 
 .modal-overlay.active {
@@ -971,6 +972,7 @@ body.modal-open {
     width: 90%;
     max-height: 90vh;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     display: grid;
     grid-template-columns: 1fr 1fr;
     transform: scale(0.9) translateY(20px);
@@ -984,6 +986,7 @@ body.modal-open {
 @media (max-width: 768px) {
     .quick-view-modal {
         grid-template-columns: 1fr;
+        align-content: start;
     }
 }
 
@@ -1021,6 +1024,7 @@ body.modal-open {
     box-shadow: var(--shadow);
     transition: var(--transition);
     z-index: 10;
+    overflow-y: auto;
 }
 
 .modal-close:hover {
@@ -1185,8 +1189,19 @@ body.modal-open {
     .why-choose-grid {
         grid-template-columns: 1fr;
     }
+
     .category-tabs-wrapper {
         align-items: flex-start;
         justify-content: flex-start;
     }
+
+    .modal-overlay {
+        align-items: flex-start;
+        padding: 40px 10px;
+    }
+
+    .quick-view-modal {
+        /* max-height: none; */
+    }
+
 }

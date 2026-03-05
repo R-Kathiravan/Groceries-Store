@@ -1034,7 +1034,7 @@
     </footer>
 
     <div class="modal-overlay" id="quickViewModal">
-        <div class="quick-view-modal">
+        <div class="quick-view-modal" data-lenis-prevent>
             <button class="modal-close" onclick="closeQuickView()">
                 <span class="material-icons">close</span>
             </button>
@@ -1073,22 +1073,22 @@
     <script src="./script.js"></script>
     <script>
         const productData = {
-            1: { name: "Organic Red Potatoes", category: "Vegetables", price: "₹89", originalPrice: "₹120", image: "https://images.unsplash.com/photo-1518977676601-b53f02ac6d31?w=400&q=80&auto=format&fit=crop", desc: "Farm-fresh organic red potatoes, perfect for roasting, mashing, or baking." },
-            2: { name: "Organic Red Apples", category: "Fruits", price: "₹249", originalPrice: "₹299", image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80&auto=format&fit=crop", desc: "Premium quality organic red apples, naturally sweet and crisp." },
-            3: { name: "Organic Whole Milk", category: "Dairy", price: "₹75", originalPrice: null, image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&q=80&auto=format&fit=crop", desc: "Pure organic whole milk from grass-fed cows." },
-            4: { name: "Organic Carrots", category: "Vegetables", price: "₹45", originalPrice: "₹60", image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&q=80&auto=format&fit=crop", desc: "Crunchy sweet organic carrots, perfect for snacking." },
-            5: { name: "Hass Avocados", category: "Fruits", price: "₹159", originalPrice: null, image: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&q=80&auto=format&fit=crop", desc: "Perfectly ripe Hass avocados, creamy and nutrient-rich." },
-            6: { name: "Artisan Sourdough", category: "Bakery", price: "₹120", originalPrice: null, image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80&auto=format&fit=crop", desc: "Freshly baked artisan sourdough bread." },
-            7: { name: "Farm Fresh Eggs", category: "Dairy & Eggs", price: "₹180", originalPrice: "₹210", image: "https://images.unsplash.com/photo-1587486913049-53fc88980cfc?w=400&q=80&auto=format&fit=crop", desc: "Free-range farm fresh eggs from happy hens." },
-            8: { name: "Organic Broccoli", category: "Vegetables", price: "₹55", originalPrice: null, image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&q=80&auto=format&fit=crop", desc: "Fresh organic broccoli crowns, packed with nutrients." },
-            9: { name: "Raw Wildflower Honey", category: "Pantry", price: "₹350", originalPrice: "₹420", image: "https://images.unsplash.com/photo-1587049352847-81a56d773c1c?w=400&q=80&auto=format&fit=crop", desc: "Pure raw wildflower honey, unfiltered and natural." },
-            10: { name: "Extra Virgin Olive Oil", category: "Pantry", price: "₹450", originalPrice: "₹550", image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80&auto=format&fit=crop", desc: "Premium cold-pressed extra virgin olive oil." },
-            11: { name: "Organic Garlic", category: "Pantry", price: "₹65", originalPrice: null, image: "https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400&q=80&auto=format&fit=crop", desc: "Fresh organic garlic bulbs." },
-            12: { name: "Organic Green Tea", category: "Beverages", price: "₹180", originalPrice: null, image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80&auto=format&fit=crop", desc: "Pure organic green tea bags." },
-            13: { name: "Fresh Orange Juice", category: "Beverages", price: "₹120", originalPrice: "₹150", image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80&auto=format&fit=crop", desc: "Freshly squeezed orange juice, no preservatives." },
-            14: { name: "Fresh Coconut Water", category: "Beverages", price: "₹60", originalPrice: null, image: "https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?w=400&q=80&auto=format&fit=crop", desc: "Natural fresh coconut water." },
-            15: { name: "Organic Chicken", category: "Meat & Fish", price: "₹350", originalPrice: null, image: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=400&q=80&auto=format&fit=crop", desc: "Free-range organic chicken." },
-            16: { name: "Fresh Sea Fish", category: "Meat & Fish", price: "₹280", originalPrice: "₹350", image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&q=80&auto=format&fit=crop", desc: "Wild-caught fresh sea fish." }
+            1: { name: "Organic Red Potatoes", category: "Vegetables", price: "₹89", originalPrice: "₹120", image: "./assets/prod-potato.webp", desc: "Farm-fresh organic red potatoes, perfect for roasting, mashing, or baking." },
+            2: { name: "Organic Red Apples", category: "Fruits", price: "₹249", originalPrice: "₹299", image: "./assets/prod-apple.webp", desc: "Premium quality organic red apples, naturally sweet and crisp." },
+            3: { name: "Organic Whole Milk", category: "Dairy", price: "₹75", originalPrice: null, image: "./assets/prod-milk.webp", desc: "Pure organic whole milk from grass-fed cows." },
+            4: { name: "Organic Carrots", category: "Vegetables", price: "₹45", originalPrice: "₹60", image: "./assets/prod-carrot.webp", desc: "Crunchy sweet organic carrots, perfect for snacking." },
+            5: { name: "Hass Avocados", category: "Fruits", price: "₹159", originalPrice: null, image: "./assets/shop2 copy.webp", desc: "Perfectly ripe Hass avocados, creamy and nutrient-rich." },
+            6: { name: "Artisan Sourdough", category: "Bakery", price: "₹120", originalPrice: null, image: "./assets/life3.webp", desc: "Freshly baked artisan sourdough bread." },
+            7: { name: "Farm Fresh Eggs", category: "Dairy & Eggs", price: "₹180", originalPrice: "₹210", image: "./assets/prod-egg.webp", desc: "Free-range farm fresh eggs from happy hens." },
+            8: { name: "Organic Broccoli", category: "Vegetables", price: "₹55", originalPrice: null, image: "./assets/prod-brocolli.webp", desc: "Fresh organic broccoli crowns, packed with nutrients." },
+            9: { name: "Raw Wildflower Honey", category: "Pantry", price: "₹350", originalPrice: "₹420", image: "./assets/prod-honey.webp", desc: "Pure raw wildflower honey, unfiltered and natural." },
+            10: { name: "Extra Virgin Olive Oil", category: "Pantry", price: "₹450", originalPrice: "₹550", image: "./assets/olive-oil.webp", desc: "Premium cold-pressed extra virgin olive oil." },
+            11: { name: "Organic Garlic", category: "Pantry", price: "₹65", originalPrice: null, image: "./assets/garlic.webp", desc: "Fresh organic garlic bulbs." },
+            12: { name: "Organic Green Tea", category: "Beverages", price: "₹180", originalPrice: null, image: "./assets/Green-Tea.webp", desc: "Pure organic green tea bags." },
+            13: { name: "Fresh Orange Juice", category: "Beverages", price: "₹120", originalPrice: "₹150", image: "./assets/juice.webp", desc: "Freshly squeezed orange juice, no preservatives." },
+            14: { name: "Fresh Coconut Water", category: "Beverages", price: "₹60", originalPrice: null, image: "./assets/coconut.webp", desc: "Natural fresh coconut water." },
+            15: { name: "Organic Chicken", category: "Meat & Fish", price: "₹350", originalPrice: null, image: "./assets/chicken.webp", desc: "Free-range organic chicken." },
+            16: { name: "Fresh Sea Fish", category: "Meat & Fish", price: "₹280", originalPrice: "₹350", image: "./assets/fish.webp", desc: "Wild-caught fresh sea fish." }
         };
 
         function openQuickView(productId) {

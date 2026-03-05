@@ -764,4 +764,7 @@ a {
     .newsletter-form {
         flex-direction: column;
     }
+    .brand-card{
+        width: 115px;
+    }
 }

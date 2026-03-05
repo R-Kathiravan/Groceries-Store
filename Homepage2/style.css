@@ -61,15 +61,16 @@
 
 .hero-title .line span {
     display: block;
-    font-size: 3.5rem;
+    font-size: 4.5rem;
     font-weight: 800;
     line-height: 1.1;
-    color: var(--text);
+    color: var(--orange);
 }
 
 .hero-title em {
     font-style: normal;
-    background: var(--gradient-warm);
+    background: var(--green);
+    padding-left: 20px;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -224,15 +225,15 @@
 }
 
 #img1 {
-    top: 5%;
-    left: 10%;
+    top: 10px;
+    left: 20%;
     z-index: 1;
     max-width: 320px;
     max-height: 320px;
 }
 
 #img2 {
-    top: 0;
+    bottom: 10px;
     right: 5%;
     z-index: 2;
     max-width: 240px;
@@ -767,6 +768,10 @@
 
     .recipe-visuals {
         min-height: 250px;
+    }
+
+    .recipe-content {
+        padding: 0;
     }
 }
 
@@ -1451,6 +1456,7 @@
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
     display: none;
     z-index: 100;
+    background-color: var(--bg);
 }
 
 .home-select.show {

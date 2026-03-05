@@ -152,8 +152,8 @@
                             </div>
                             <div class="form-group">
                                 <label for="phone">Phone Number</label>
-                                <input type="number" id="phone" placeholder="+91 9876543210"
-                                    pattern="[\+\d\s\-()]{10,}">
+                                <input type="number" id="phone" placeholder="+91 9876543210" pattern="[6-9]{1}[0-9]{9}"
+                                    maxlength="10">
                                 <span class="error-message">Please enter a valid phone number (at least 10
                                     digits)</span>
                             </div>
@@ -469,10 +469,10 @@
             }
 
             if (field === lastName && value) {
-                const pattern = /^[A-Za-z\s]{2,50}$/;
+                const pattern = /^[A-Za-z\s]{1,50}$/;
                 if (!pattern.test(value)) {
                     isValid = false;
-                    errorMessage = 'Please enter a valid last name (2-50 characters, letters only)';
+                    errorMessage = 'Please enter a valid last name (1-50 characters, letters only)';
                 }
             }
 
@@ -485,10 +485,11 @@
             }
 
             if (field === phone && value) {
-                const phonePattern = /^[\+\d\s\-()]{10,}$/;
+                const phonePattern = /^[6-9]\d{9}$/;
+
                 if (!phonePattern.test(value)) {
                     isValid = false;
-                    errorMessage = 'Please enter a valid phone number (at least 10 digits)';
+                    errorMessage = 'Enter a valid 10-digit Indian mobile number';
                 }
             }
 
@@ -498,9 +499,9 @@
             }
 
             if (field === message && value) {
-                if (value.length < 20) {
+                if (value.length < 10) {
                     isValid = false;
-                    errorMessage = 'Please enter at least 20 characters';
+                    errorMessage = 'Please enter at least 10 characters';
                 } else if (value.length > 1000) {
                     isValid = false;
                     errorMessage = 'Message cannot exceed 1000 characters';

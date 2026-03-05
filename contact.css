@@ -180,6 +180,7 @@
 .contact-form-section {
     padding: 60px 20px;
     background: #f8fdf5;
+    overflow-x: hidden;
 }
 
 .contact-form-grid {

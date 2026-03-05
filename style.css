@@ -59,6 +59,7 @@
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
     display: none;
     z-index: 100;
+    background-color: var(--bg);
 }
 
 .home-select.show {
@@ -74,6 +75,12 @@
 
 .home-select a:hover {
     color: var(--green-dark);
+}
+
+@media (max-width:768px) {
+    .home-select {
+        top: 50px;
+    }
 }
 
 .pincode-wrap {
@@ -145,6 +152,7 @@
     flex-direction: column;
     gap: 10px;
     align-items: flex-start;
+    padding: 10px;
 }
 
 .hero-head {
@@ -970,6 +978,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 24px;
+    justify-content: center;
 }
 
 .vp-card {

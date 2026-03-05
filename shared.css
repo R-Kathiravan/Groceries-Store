@@ -33,6 +33,32 @@ html {
     scroll-behavior: smooth;
 }
 
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--green, #2de933) var(--bg-dark, #0B1120);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-card, #c7cbd3);
+    border-left: 1px solid var(--border-light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--greergb(0, 255, 94) #ffa200);
+    border-radius: 10px;
+    border: 2px solid var(--bg-dark, #0B1120);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--green-dark, #00ff00);
+    cursor: pointer;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     background: var(--bg);
@@ -439,7 +465,7 @@ html.lenis {
         background: var(--green-light);
         color: var(--green-dark);
     }
- 
+
     .menu-items li {
         width: 100%;
         border-bottom: 1px solid var(--border);
@@ -461,7 +487,7 @@ html.lenis {
         color: var(--green-dark);
         border: none;
     }
- 
+
     .menu-items.active {
         right: 0;
     }
@@ -469,12 +495,12 @@ html.lenis {
     .menu-items.active body {
         overflow: hidden;
     }
- 
+
     .menu-overlay.active {
         display: block;
         opacity: 1;
     }
- 
+
     .menu-items .cart-btn {
         width: 100%;
         justify-content: center;
@@ -525,12 +551,13 @@ html.lenis {
 .footer-links {
     list-style: none;
     padding: 0;
+    text-decoration: none;
 }
 
 .footer-links li {
     margin-bottom: 12px;
 }
- 
+
 .footer-links a {
     color: var(--text-muted);
     text-decoration: none;
