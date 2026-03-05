@@ -54,6 +54,25 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
     initMobileMenu();
+    const sectionHeaders = document.querySelectorAll('.section-title');
+
+    sectionHeaders.forEach((header) => {
+
+        const splitText = new SplitType(header, { types: 'words' });
+
+        gsap.from(splitText.words, {
+            scrollTrigger: {
+                trigger: header,
+                start: 'top 85%',
+                toggleActions: 'play none none reverse'
+            },
+            y: 40,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            stagger: 0.08
+        });
+    });
 });
 
 
