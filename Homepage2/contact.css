@@ -1,6 +1,3 @@
-/* Contact Page Styles */
-
-/* Hero Section */
 .contact-hero {
     padding: 100px 20px 80px;
     text-align: center;
@@ -44,7 +41,6 @@
     line-height: 1.7;
 }
 
-/* Contact Options */
 .contact-options-section {
     padding: 60px 20px;
     background: var(--white);
@@ -210,14 +206,12 @@
     gap: 10px;
 }
 
-/* Redesigned Contact Info Container */
 .contact-info-container {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-/* HQ Card */
 .hq-card {
     background: var(--white);
     border-radius: 20px;
@@ -295,7 +289,6 @@
     line-height: 1.5;
 }
 
-/* Quick Contact Grid */
 .quick-contact-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -369,7 +362,6 @@
     transform: translateX(0);
 }
 
-/* Social Section */
 .social-section {
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
     border-radius: 20px;
@@ -435,7 +427,6 @@
     color: #0A66C2;
 }
 
-/* Map Card New */
 .map-card-new {
     position: relative;
     border-radius: 20px;
@@ -489,7 +480,6 @@
     font-size: 20px;
 }
 
-/* FAQ Section */
 .faq-section {
     padding: 100px 20px;
     background: var(--white);
@@ -542,7 +532,6 @@
     padding-left: 34px;
 }
 
-/* Responsive */
 @media (max-width: 1024px) {
     .contact-options-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -575,36 +564,26 @@
     }
 }
 
-
-/* --- FORM VALIDATION STATES --- */
-
-/* Error Text */
 .error-message {
     color: #ef4444;
-    /* Clean red */
     font-size: 0.8rem;
     font-weight: 600;
     margin-top: 6px;
     display: none;
-    /* Hidden by default */
     animation: fadeIn 0.3s ease;
 }
 
-/* When the parent group has the 'error' class */
 .form-group.error .error-message {
     display: block;
 }
 
-/* Make the input border red on error */
 .form-group.error input,
 .form-group.error select,
 .form-group.error textarea {
     border-color: #ef4444;
     background-color: #fef2f2;
-    /* Very faint red background */
 }
 
-/* Shake animation for errors to draw attention */
 @keyframes shake {
 
     0%,

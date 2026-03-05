@@ -102,7 +102,7 @@
                         <button class="btn btn-check-delivery" id="checkDeliveryBtn">Check Delivery</button>
                     </div>
                     <p class="pincode-hint" id="pincodeMsg"><i class="fa-solid fa-circle-info"></i> We deliver to
-                        500+ cities across the US</p>
+                        500+ cities across the IN</p>
                 </div>
                 <div class="hero-btn">
                     <a href="404page.html" class="btn btn-primary-custom"><i
@@ -552,12 +552,12 @@
                 </form>
 
                 <div class="app-buttons">
-                    <button class="store-btn">
+                    <a href="404page.html" class="store-btn">
                         <span class="material-icons">apple</span> App Store
-                    </button>
-                    <button class="store-btn">
+                    </a>
+                    <a href="404page.html" class="store-btn">
                         <span class="material-icons">android</span> Google Play
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
@@ -754,15 +754,15 @@
         const checkBtn = document.getElementById("checkDeliveryBtn");
         const pincodeMsg = document.getElementById("pincodeMsg");
 
-        const zipRegex = /^\d{5}(-\d{4})?$/;
+        const pinRegex = /^[1-9][0-9]{5}$/;
 
         pincodeInput.addEventListener("input", () => {
-            pincodeInput.value = pincodeInput.value.replace(/[^0-9-]/g, "");
+            pincodeInput.value = pincodeInput.value.replace(/[^0-9]/g, "");
 
-            if (zipRegex.test(pincodeInput.value.trim())) {
-                showSuccess("✅ Great! We deliver to your area.");
+            if (pinRegex.test(pincodeInput.value.trim())) {
+                showSuccess("Valid PIN code.");
             } else {
-                showNeutral("Enter a valid 5-digit ZIP code.");
+                showNeutral("Enter a valid 6-digit Indian PIN code.");
             }
         });
 
@@ -770,22 +770,20 @@
             const value = pincodeInput.value.trim();
 
             if (value === "") {
-                showError("❌ Please enter your ZIP code.");
+                showError("Please enter your PIN code.");
                 return;
             }
 
-            if (!zipRegex.test(value)) {
-                showError("❌ Invalid ZIP code format.");
+            if (!pinRegex.test(value)) {
+                showError(" Invalid Indian PIN code.");
                 return;
             }
 
-            const allowedZips = ["10001", "90001", "30301", "60601", "73301"];
+            showSuccess(" Checking delivery availability...");
 
-            if (allowedZips.includes(value)) {
-                showSuccess(" Delivery available in your area!");
-            } else {
-                showError(" Sorry, we don't deliver to this ZIP yet.");
-            }
+            setTimeout(() => {
+                window.location.href = "404page.html";
+            }, 800);
         });
 
         function showError(message) {

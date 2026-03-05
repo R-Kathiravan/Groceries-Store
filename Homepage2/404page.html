@@ -1,1 +1,404 @@
-<a href="index.html">home</a>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | Groceries Store</title>
+    <meta name="description"
+        content="Oops! The page you're looking for doesn't exist. Browse our fresh groceries and everyday essentials." />
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .error-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8fdf5 0%, #ffffff 100%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .error-header {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .error-header .logo {
+            height: 50px;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .header-nav a {
+            color: #4b5563;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .header-nav a:hover {
+            color: #22c55e;
+        }
+
+        .error-hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .error-shapes {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .error-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .error-shape-1 {
+            width: 500px;
+            height: 500px;
+            background: #c56e22;
+            top: -200px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .error-shape-2 {
+            width: 400px;
+            height: 400px;
+            background: #db7108;
+            bottom: -150px;
+            left: -100px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        .error-shape-3 {
+            width: 200px;
+            height: 200px;
+            background: #c56e22;
+            top: 30%;
+            left: 10%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        .error-content {
+            text-align: center;
+            max-width: 700px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .error-code {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(8rem, 20vw, 16rem);
+            font-weight: 900;
+            color: var(--orange-dark);
+            line-height: 1;
+            margin-bottom: 20px;
+            text-shadow: 0 20px 60px rgba(34, 197, 94, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        .error-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: var(--orange);
+            margin-bottom: 16px;
+        }
+
+        .error-description {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+
+        .error-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .popular-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .popular-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .popular-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+
+        .popular-header p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .popular-card {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 2px solid transparent;
+        }
+
+        .popular-card:hover {
+            background: white;
+            border-color: #22c55e;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .popular-icon {
+            width: 70px;
+            height: 70px;
+            background: #dcfce7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: #22c55e;
+            transition: all 0.3s ease;
+        }
+
+        .popular-card:hover .popular-icon {
+            background: #22c55e;
+            color: white;
+        }
+
+        .popular-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .popular-card p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .help-section {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .help-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .help-content h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .help-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .help-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .help-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 14px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .help-option:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .help-option i {
+            font-size: 1.3rem;
+        }
+
+        .error-footer {
+            background: #1f2937;
+            padding: 40px 20px;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        .error-footer p {
+            margin-bottom: 20px;
+        }
+
+        .error-footer a {
+            color: #22c55e;
+            text-decoration: none;
+        }
+
+        .error-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .error-header {
+                padding: 16px 20px;
+            }
+
+            .header-nav {
+                display: none;
+            }
+
+            .error-hero {
+                padding: 40px 20px;
+            }
+
+            .error-search {
+                flex-direction: column;
+            }
+
+            .error-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .help-options {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .help-option {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="error-page">
+
+
+        <section class="error-hero">
+            <div class="error-shapes">
+                <div class="error-shape error-shape-1"></div>
+                <div class="error-shape error-shape-2"></div>
+                <div class="error-shape error-shape-3"></div>
+            </div>
+
+            <div class="error-content">
+                <div class="error-code">404</div>
+                <h1 class="error-title">Oops! Page Not Found</h1>
+                <p class="error-description">
+                    The page you're looking for seems to have wandered off to the grocery aisle.
+                    Don't worry, let's get you back on track!
+                </p>
+
+                <div class="error-actions">
+                    <a href="index.html" class="btn btn-primary">
+                        <i class="fa-solid fa-house"></i> Go Home
+                    </a>
+                    <a href="products.html" class="btn btn-secondary">
+                        <i class="fa-solid fa-shopping-bag"></i> Browse Products
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</body>
+
+</html>

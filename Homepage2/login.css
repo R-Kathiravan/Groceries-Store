@@ -1,4 +1,3 @@
-/* --- AUTH PAGE CONTAINER --- */
 .auth-section {
     min-height: 100vh;
     display: flex;
@@ -17,7 +16,6 @@
     position: relative;
     z-index: 10;
     box-shadow: 0 20px 60px rgba(28, 25, 23, 0.08);
-    /* Deeper shadow for focus */
 }
 
 .auth-logo {
@@ -34,7 +32,6 @@
     margin-bottom: 8px;
 }
 
-/* --- TOGGLE SWITCH --- */
 .auth-toggle {
     display: flex;
     background: var(--bg);
@@ -60,7 +57,6 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* --- FORM ELEMENTS --- */
 .auth-form {
     display: flex;
     flex-direction: column;
@@ -89,7 +85,6 @@
     text-decoration: underline;
 }
 
-/* Input with Icon Styling */
 .input-with-icon {
     position: relative;
     display: flex;
@@ -107,7 +102,6 @@
 .input-with-icon input {
     width: 100%;
     padding: 14px 16px 14px 48px;
-    /* Extra left padding for the icon */
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
     background-color: var(--white);
@@ -122,7 +116,6 @@
     box-shadow: 0 0 0 4px var(--green-light);
 }
 
-/* Password Toggle Eye */
 .toggle-password {
     position: absolute;
     right: 48px;
@@ -146,7 +139,6 @@
     font-size: 1.05rem;
 }
 
-/* --- SOCIAL LOGIN --- */
 .auth-separator {
     text-align: center;
     margin: 30px 0 20px;
@@ -199,36 +191,26 @@
     }
 }
 
-
-/* --- FORM VALIDATION STATES --- */
-
-/* Error Text */
 .error-message {
     color: #ef4444;
-    /* Clean red */
     font-size: 0.8rem;
     font-weight: 600;
     margin-top: 6px;
     display: none;
-    /* Hidden by default */
     animation: fadeIn 0.3s ease;
 }
 
-/* When the parent group has the 'error' class */
 .form-group.error .error-message {
     display: block;
 }
 
-/* Make the input border red on error */
 .form-group.error input,
 .form-group.error select,
 .form-group.error textarea {
     border-color: #ef4444;
     background-color: #fef2f2;
-    /* Very faint red background */
 }
 
-/* Shake animation for errors to draw attention */
 @keyframes shake {
 
     0%,
@@ -261,7 +243,6 @@
     }
 }
 
-/* --- SUCCESS MESSAGE --- */
 .form-success-message {
     background: var(--green-light);
     border: 1px solid var(--green);
